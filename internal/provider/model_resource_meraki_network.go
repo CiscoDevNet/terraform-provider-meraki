@@ -34,13 +34,14 @@ import (
 // Section below is generated&owned by "gen/generator.go". //template:begin types
 
 type Network struct {
-	Id             types.String `tfsdk:"id"`
-	OrganizationId types.String `tfsdk:"organization_id"`
-	Name           types.String `tfsdk:"name"`
-	Notes          types.String `tfsdk:"notes"`
-	TimeZone       types.String `tfsdk:"time_zone"`
-	ProductTypes   types.Set    `tfsdk:"product_types"`
-	Tags           types.Set    `tfsdk:"tags"`
+	Id                types.String `tfsdk:"id"`
+	OrganizationId    types.String `tfsdk:"organization_id"`
+	CopyFromNetworkId types.String `tfsdk:"copy_from_network_id"`
+	Name              types.String `tfsdk:"name"`
+	Notes             types.String `tfsdk:"notes"`
+	TimeZone          types.String `tfsdk:"time_zone"`
+	ProductTypes      types.Set    `tfsdk:"product_types"`
+	Tags              types.Set    `tfsdk:"tags"`
 }
 
 type NetworkIdentity struct {
@@ -62,6 +63,9 @@ func (data Network) getPath() string {
 
 func (data Network) toBody(ctx context.Context, state Network) string {
 	body := ""
+	if !data.CopyFromNetworkId.IsNull() {
+		body, _ = sjson.Set(body, "copyFromNetworkId", data.CopyFromNetworkId.ValueString())
+	}
 	if !data.Name.IsNull() {
 		body, _ = sjson.Set(body, "name", data.Name.ValueString())
 	}
@@ -89,6 +93,11 @@ func (data Network) toBody(ctx context.Context, state Network) string {
 // Section below is generated&owned by "gen/generator.go". //template:begin fromBody
 
 func (data *Network) fromBody(ctx context.Context, res meraki.Res) {
+	if value := res.Get("copyFromNetworkId"); value.Exists() && value.Value() != nil {
+		data.CopyFromNetworkId = types.StringValue(value.String())
+	} else {
+		data.CopyFromNetworkId = types.StringNull()
+	}
 	if value := res.Get("name"); value.Exists() && value.Value() != nil {
 		data.Name = types.StringValue(value.String())
 	} else {
@@ -125,6 +134,11 @@ func (data *Network) fromBody(ctx context.Context, res meraki.Res) {
 // easily change across versions of the backend API.) For List/Set/Map attributes, the func only updates the
 // "managed" elements, instead of all elements.
 func (data *Network) fromBodyPartial(ctx context.Context, res meraki.Res) {
+	if value := res.Get("copyFromNetworkId"); value.Exists() && !data.CopyFromNetworkId.IsNull() {
+		data.CopyFromNetworkId = types.StringValue(value.String())
+	} else {
+		data.CopyFromNetworkId = types.StringNull()
+	}
 	if value := res.Get("name"); value.Exists() && !data.Name.IsNull() {
 		data.Name = types.StringValue(value.String())
 	} else {

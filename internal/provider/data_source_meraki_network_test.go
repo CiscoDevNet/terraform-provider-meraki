@@ -34,6 +34,7 @@ func TestAccDataSourceMerakiNetwork(t *testing.T) {
 		t.Skip("skipping test, set environment variable TF_VAR_test_org and TF_VAR_test_network")
 	}
 	var checks []resource.TestCheckFunc
+	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_network.test", "copy_from_network_id", "N_24329156"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_network.test", "notes", "Additional description of the network"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_network.test", "time_zone", "America/Los_Angeles"))
 	resource.Test(t, resource.TestCase{
@@ -68,6 +69,7 @@ data "meraki_organization" "test" {
 func testAccDataSourceMerakiNetworkConfig() string {
 	config := `resource "meraki_network" "test" {` + "\n"
 	config += `  organization_id = data.meraki_organization.test.id` + "\n"
+	config += `  copy_from_network_id = "N_24329156"` + "\n"
 	config += `  name = "${var.test_network}-TEST"` + "\n"
 	config += `  notes = "Additional description of the network"` + "\n"
 	config += `  time_zone = "America/Los_Angeles"` + "\n"
@@ -88,6 +90,7 @@ func testAccDataSourceMerakiNetworkConfig() string {
 func testAccNamedDataSourceMerakiNetworkConfig() string {
 	config := `resource "meraki_network" "test" {` + "\n"
 	config += `  organization_id = data.meraki_organization.test.id` + "\n"
+	config += `  copy_from_network_id = "N_24329156"` + "\n"
 	config += `  name = "${var.test_network}-TEST"` + "\n"
 	config += `  notes = "Additional description of the network"` + "\n"
 	config += `  time_zone = "America/Los_Angeles"` + "\n"

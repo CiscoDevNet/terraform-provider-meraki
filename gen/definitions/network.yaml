@@ -8,7 +8,6 @@ no_delete: false
 data_source_name_query: true
 doc_category: Networks
 test_variables: [test_org, test_network]
-ignore_attributes: [copyFromNetworkId]
 attributes:
   - tf_name: organization_id
     type: String
@@ -16,6 +15,10 @@ attributes:
     description: Organization ID
     example: "123456"
     test_value: data.meraki_organization.test.id
+  - model_name: copyFromNetworkId
+    type: String
+    description: The ID of the network to copy configuration from. Other provided parameters will override the copied configuration, except type which must match this network`s type exactly.
+    example: N_24329156
   - model_name: name
     type: String
     mandatory: true

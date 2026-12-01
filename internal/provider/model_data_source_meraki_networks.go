@@ -39,12 +39,13 @@ type DataSourceNetworks struct {
 }
 
 type DataSourceNetworksItems struct {
-	Id           types.String `tfsdk:"id"`
-	Name         types.String `tfsdk:"name"`
-	Notes        types.String `tfsdk:"notes"`
-	TimeZone     types.String `tfsdk:"time_zone"`
-	ProductTypes types.Set    `tfsdk:"product_types"`
-	Tags         types.Set    `tfsdk:"tags"`
+	Id                types.String `tfsdk:"id"`
+	CopyFromNetworkId types.String `tfsdk:"copy_from_network_id"`
+	Name              types.String `tfsdk:"name"`
+	Notes             types.String `tfsdk:"notes"`
+	TimeZone          types.String `tfsdk:"time_zone"`
+	ProductTypes      types.Set    `tfsdk:"product_types"`
+	Tags              types.Set    `tfsdk:"tags"`
 }
 
 // End of section. //template:end types
@@ -65,6 +66,11 @@ func (data *DataSourceNetworks) fromBody(ctx context.Context, res meraki.Res) {
 		parent := &data
 		data := DataSourceNetworksItems{}
 		data.Id = types.StringValue(res.Get("id").String())
+		if value := res.Get("copyFromNetworkId"); value.Exists() && value.Value() != nil {
+			data.CopyFromNetworkId = types.StringValue(value.String())
+		} else {
+			data.CopyFromNetworkId = types.StringNull()
+		}
 		if value := res.Get("name"); value.Exists() && value.Value() != nil {
 			data.Name = types.StringValue(value.String())
 		} else {
