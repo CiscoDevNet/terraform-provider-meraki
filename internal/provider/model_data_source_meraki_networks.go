@@ -66,11 +66,6 @@ func (data *DataSourceNetworks) fromBody(ctx context.Context, res meraki.Res) {
 		parent := &data
 		data := DataSourceNetworksItems{}
 		data.Id = types.StringValue(res.Get("id").String())
-		if value := res.Get("copyFromNetworkId"); value.Exists() && value.Value() != nil {
-			data.CopyFromNetworkId = types.StringValue(value.String())
-		} else {
-			data.CopyFromNetworkId = types.StringNull()
-		}
 		if value := res.Get("name"); value.Exists() && value.Value() != nil {
 			data.Name = types.StringValue(value.String())
 		} else {

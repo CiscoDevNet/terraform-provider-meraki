@@ -38,7 +38,6 @@ func TestAccMerakiNetwork(t *testing.T) {
 		t.Skip("skipping test, set environment variable TF_VAR_test_org and TF_VAR_test_network")
 	}
 	var checks []resource.TestCheckFunc
-	checks = append(checks, resource.TestCheckResourceAttr("meraki_network.test", "copy_from_network_id", "N_24329156"))
 	checks = append(checks, resource.TestCheckResourceAttr("meraki_network.test", "notes", "Additional description of the network"))
 	checks = append(checks, resource.TestCheckResourceAttr("meraki_network.test", "time_zone", "America/Los_Angeles"))
 
@@ -53,7 +52,7 @@ func TestAccMerakiNetwork(t *testing.T) {
 		Config: testAccMerakiNetworkPrerequisitesConfig + testAccMerakiNetworkConfig_all(),
 		Check:  resource.ComposeTestCheckFunc(checks...),
 	})
-	importStateVerifyIgnore := []string{}
+	importStateVerifyIgnore := []string{"copy_from_network_id"}
 	steps = append(steps, resource.TestStep{
 		ResourceName:            "meraki_network.test",
 		ImportState:             true,

@@ -64,11 +64,6 @@ func (data DataSourceNetwork) getPath() string {
 // Section below is generated&owned by "gen/generator.go". //template:begin fromBody
 
 func (data *DataSourceNetwork) fromBody(ctx context.Context, res meraki.Res) {
-	if value := res.Get("copyFromNetworkId"); value.Exists() && value.Value() != nil {
-		data.CopyFromNetworkId = types.StringValue(value.String())
-	} else {
-		data.CopyFromNetworkId = types.StringNull()
-	}
 	if value := res.Get("name"); value.Exists() && value.Value() != nil {
 		data.Name = types.StringValue(value.String())
 	} else {

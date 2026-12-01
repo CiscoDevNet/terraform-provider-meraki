@@ -33,7 +33,7 @@ data "meraki_network" "example" {
 
 ### Read-Only
 
-- `copy_from_network_id` (String) The ID of the network to copy configuration from. Other provided parameters will override the copied configuration, except type which must match this network`s type exactly.
+- `copy_from_network_id` (String) The ID of the network to copy configuration from. Other provided parameters will override the copied configuration, except type which must match this network`s type exactly. This attribute is only relevant when creating a new network.
 - `notes` (String) Add any notes or additional information about this network here.
 - `product_types` (Set of String) The product type(s) of the new network. If more than one type is included, the network will be a combined network.
 - `tags` (Set of String) A list of tags to be applied to the network

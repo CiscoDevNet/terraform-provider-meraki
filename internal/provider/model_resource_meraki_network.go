@@ -93,11 +93,6 @@ func (data Network) toBody(ctx context.Context, state Network) string {
 // Section below is generated&owned by "gen/generator.go". //template:begin fromBody
 
 func (data *Network) fromBody(ctx context.Context, res meraki.Res) {
-	if value := res.Get("copyFromNetworkId"); value.Exists() && value.Value() != nil {
-		data.CopyFromNetworkId = types.StringValue(value.String())
-	} else {
-		data.CopyFromNetworkId = types.StringNull()
-	}
 	if value := res.Get("name"); value.Exists() && value.Value() != nil {
 		data.Name = types.StringValue(value.String())
 	} else {
@@ -134,11 +129,6 @@ func (data *Network) fromBody(ctx context.Context, res meraki.Res) {
 // easily change across versions of the backend API.) For List/Set/Map attributes, the func only updates the
 // "managed" elements, instead of all elements.
 func (data *Network) fromBodyPartial(ctx context.Context, res meraki.Res) {
-	if value := res.Get("copyFromNetworkId"); value.Exists() && !data.CopyFromNetworkId.IsNull() {
-		data.CopyFromNetworkId = types.StringValue(value.String())
-	} else {
-		data.CopyFromNetworkId = types.StringNull()
-	}
 	if value := res.Get("name"); value.Exists() && !data.Name.IsNull() {
 		data.Name = types.StringValue(value.String())
 	} else {

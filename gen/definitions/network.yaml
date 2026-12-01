@@ -17,7 +17,8 @@ attributes:
     test_value: data.meraki_organization.test.id
   - model_name: copyFromNetworkId
     type: String
-    description: The ID of the network to copy configuration from. Other provided parameters will override the copied configuration, except type which must match this network`s type exactly.
+    write_only: true
+    description: The ID of the network to copy configuration from. Other provided parameters will override the copied configuration, except type which must match this network`s type exactly. This attribute is only relevant when creating a new network.
     example: N_24329156
   - model_name: name
     type: String
