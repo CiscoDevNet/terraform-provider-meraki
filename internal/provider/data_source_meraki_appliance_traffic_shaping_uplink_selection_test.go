@@ -30,8 +30,8 @@ import (
 // Section below is generated&owned by "gen/generator.go". //template:begin testAccDataSource
 
 func TestAccDataSourceMerakiApplianceTrafficShapingUplinkSelection(t *testing.T) {
-	if os.Getenv("TF_VAR_test_org") == "" || os.Getenv("TF_VAR_test_network") == "" || os.Getenv("TF_VAR_test_appliance_1_serial") == "" {
-		t.Skip("skipping test, set environment variable TF_VAR_test_org and TF_VAR_test_network and TF_VAR_test_appliance_1_serial")
+	if os.Getenv("TF_VAR_test_org") == "" || os.Getenv("TF_VAR_test_network") == "" || os.Getenv("TF_VAR_test_network_golden") == "" || os.Getenv("TF_VAR_test_appliance_1_serial") == "" {
+		t.Skip("skipping test, set environment variable TF_VAR_test_org and TF_VAR_test_network and TF_VAR_test_network_golden and TF_VAR_test_appliance_1_serial")
 	}
 	var checks []resource.TestCheckFunc
 	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_appliance_traffic_shaping_uplink_selection.test", "default_uplink", "wan1"))
@@ -63,14 +63,20 @@ func TestAccDataSourceMerakiApplianceTrafficShapingUplinkSelection(t *testing.T)
 const testAccDataSourceMerakiApplianceTrafficShapingUplinkSelectionPrerequisitesConfig = `
 variable "test_org" {}
 variable "test_network" {}
+variable "test_network_golden" {}
 variable "test_appliance_1_serial" {}
 data "meraki_organization" "test" {
   name = var.test_org
 }
-resource "meraki_network" "test" {
+data "meraki_network" "test_golden_firmware" {
   organization_id = data.meraki_organization.test.id
-  name            = var.test_network
-  product_types   = ["switch", "wireless", "appliance"]
+  name            = var.test_network_golden
+}
+resource "meraki_network" "test" {
+  organization_id      = data.meraki_organization.test.id
+  name                 = var.test_network
+  product_types        = ["switch", "wireless", "appliance"]
+  copy_from_network_id = data.meraki_network.test_golden_firmware.id
 }
 resource "meraki_network_device_claim" "test" {
   network_id = meraki_network.test.id

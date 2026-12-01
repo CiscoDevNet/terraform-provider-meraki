@@ -34,8 +34,8 @@ import (
 // Section below is generated&owned by "gen/generator.go". //template:begin testAcc
 
 func TestAccMerakiApplianceVPNSiteToSiteHubVRFs(t *testing.T) {
-	if os.Getenv("TF_VAR_test_org") == "" || os.Getenv("TF_VAR_test_network") == "" || os.Getenv("TF_VAR_test_network_2") == "" || os.Getenv("TF_VAR_test_appliance_1_serial") == "" || os.Getenv("TF_VAR_test_appliance_2_serial") == "" {
-		t.Skip("skipping test, set environment variable TF_VAR_test_org and TF_VAR_test_network and TF_VAR_test_network_2 and TF_VAR_test_appliance_1_serial and TF_VAR_test_appliance_2_serial")
+	if os.Getenv("TF_VAR_test_org") == "" || os.Getenv("TF_VAR_test_network") == "" || os.Getenv("TF_VAR_test_network_2") == "" || os.Getenv("TF_VAR_test_network_golden") == "" || os.Getenv("TF_VAR_test_appliance_1_serial") == "" || os.Getenv("TF_VAR_test_appliance_2_serial") == "" {
+		t.Skip("skipping test, set environment variable TF_VAR_test_org and TF_VAR_test_network and TF_VAR_test_network_2 and TF_VAR_test_network_golden and TF_VAR_test_appliance_1_serial and TF_VAR_test_appliance_2_serial")
 	}
 	var checks []resource.TestCheckFunc
 
@@ -92,6 +92,7 @@ const testAccMerakiApplianceVPNSiteToSiteHubVRFsPrerequisitesConfig = `
 variable "test_org" {}
 variable "test_network" {}
 variable "test_network_2" {}
+variable "test_network_golden" {}
 variable "test_appliance_1_serial" {}
 variable "test_appliance_2_serial" {}
 data "meraki_organization" "test" {
@@ -101,19 +102,25 @@ resource "meraki_organization_early_access_features_opt_in" "test_vrf" {
   organization_id = data.meraki_organization.test.id
   short_name      = "has_mx_vrf_26_1_early_access"
 }
-resource "meraki_network" "test" {
+data "meraki_network" "test_golden_firmware" {
   organization_id = data.meraki_organization.test.id
-  name            = var.test_network
-  product_types   = ["switch", "wireless", "appliance", "sensor", "camera"]
+  name            = var.test_network_golden
+}
+resource "meraki_network" "test" {
+  organization_id      = data.meraki_organization.test.id
+  name                 = var.test_network
+  product_types        = ["switch", "wireless", "appliance", "sensor", "camera"]
+  copy_from_network_id = data.meraki_network.test_golden_firmware.id
 }
 resource "meraki_network_device_claim" "test" {
   network_id = meraki_network.test.id
   serials    = [var.test_appliance_1_serial]
 }
 resource "meraki_network" "test_spoke" {
-  organization_id = data.meraki_organization.test.id
-  name            = var.test_network_2
-  product_types   = ["switch", "wireless", "appliance", "sensor", "camera"]
+  organization_id      = data.meraki_organization.test.id
+  name                 = var.test_network_2
+  product_types        = ["switch", "wireless", "appliance", "sensor", "camera"]
+  copy_from_network_id = data.meraki_network.test_golden_firmware.id
 }
 resource "meraki_network_device_claim" "test_spoke" {
   network_id = meraki_network.test.id

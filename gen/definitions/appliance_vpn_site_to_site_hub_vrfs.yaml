@@ -12,7 +12,7 @@ no_import: false
 no_read: false
 early_access: true
 doc_category: Appliances
-test_variables: [test_org, test_network, test_network_2, test_appliance_1_serial, test_appliance_2_serial]
+test_variables: [test_org, test_network, test_network_2, test_network_golden, test_appliance_1_serial, test_appliance_2_serial]
 ignore_attributes: [_json]
 attributes:
   - tf_name: network_id
@@ -48,19 +48,25 @@ test_prerequisites: |
     organization_id = data.meraki_organization.test.id
     short_name      = "has_mx_vrf_26_1_early_access"
   }
-  resource "meraki_network" "test" {
+  data "meraki_network" "test_golden_firmware" {
     organization_id = data.meraki_organization.test.id
-    name            = var.test_network
-    product_types   = ["switch", "wireless", "appliance", "sensor", "camera"]
+    name            = var.test_network_golden
+  }
+  resource "meraki_network" "test" {
+    organization_id      = data.meraki_organization.test.id
+    name                 = var.test_network
+    product_types        = ["switch", "wireless", "appliance", "sensor", "camera"]
+    copy_from_network_id = data.meraki_network.test_golden_firmware.id
   }
   resource "meraki_network_device_claim" "test" {
     network_id = meraki_network.test.id
     serials    = [var.test_appliance_1_serial]
   }
   resource "meraki_network" "test_spoke" {
-    organization_id = data.meraki_organization.test.id
-    name            = var.test_network_2
-    product_types   = ["switch", "wireless", "appliance", "sensor", "camera"]
+    organization_id      = data.meraki_organization.test.id
+    name                 = var.test_network_2
+    product_types        = ["switch", "wireless", "appliance", "sensor", "camera"]
+    copy_from_network_id = data.meraki_network.test_golden_firmware.id
   }
   resource "meraki_network_device_claim" "test_spoke" {
     network_id = meraki_network.test.id
