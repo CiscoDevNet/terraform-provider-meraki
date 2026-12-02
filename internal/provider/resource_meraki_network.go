@@ -78,6 +78,10 @@ func (r *NetworkResource) Schema(ctx context.Context, req resource.SchemaRequest
 					stringplanmodifier.RequiresReplace(),
 				},
 			},
+			"copy_from_network_id": schema.StringAttribute{
+				MarkdownDescription: helpers.NewAttributeDescription("The ID of the network to copy configuration from. Other provided parameters will override the copied configuration, except type which must match this network`s type exactly. This attribute is only relevant when creating a new network.").String,
+				Optional:            true,
+			},
 			"name": schema.StringAttribute{
 				MarkdownDescription: helpers.NewAttributeDescription("The name of the new network").String,
 				Required:            true,

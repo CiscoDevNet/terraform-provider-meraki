@@ -14,12 +14,13 @@ This resource can manage the `Network` configuration.
 
 ```terraform
 resource "meraki_network" "example" {
-  organization_id = "123456"
-  name            = "Main Office"
-  notes           = "Additional description of the network"
-  time_zone       = "America/Los_Angeles"
-  product_types   = ["switch"]
-  tags            = ["tag1"]
+  organization_id      = "123456"
+  copy_from_network_id = "N_24329156"
+  name                 = "Main Office"
+  notes                = "Additional description of the network"
+  time_zone            = "America/Los_Angeles"
+  product_types        = ["switch"]
+  tags                 = ["tag1"]
 }
 ```
 
@@ -34,6 +35,7 @@ resource "meraki_network" "example" {
 
 ### Optional
 
+- `copy_from_network_id` (String) The ID of the network to copy configuration from. Other provided parameters will override the copied configuration, except type which must match this network`s type exactly. This attribute is only relevant when creating a new network.
 - `notes` (String) Add any notes or additional information about this network here.
 - `tags` (Set of String) A list of tags to be applied to the network
 - `time_zone` (String) The timezone of the network. For a list of allowed timezones, please see the 'TZ' column in the table in this article.

@@ -39,12 +39,13 @@ type DataSourceNetworks struct {
 }
 
 type DataSourceNetworksItems struct {
-	Id           types.String `tfsdk:"id"`
-	Name         types.String `tfsdk:"name"`
-	Notes        types.String `tfsdk:"notes"`
-	TimeZone     types.String `tfsdk:"time_zone"`
-	ProductTypes types.Set    `tfsdk:"product_types"`
-	Tags         types.Set    `tfsdk:"tags"`
+	Id                types.String `tfsdk:"id"`
+	CopyFromNetworkId types.String `tfsdk:"copy_from_network_id"`
+	Name              types.String `tfsdk:"name"`
+	Notes             types.String `tfsdk:"notes"`
+	TimeZone          types.String `tfsdk:"time_zone"`
+	ProductTypes      types.Set    `tfsdk:"product_types"`
+	Tags              types.Set    `tfsdk:"tags"`
 }
 
 // End of section. //template:end types

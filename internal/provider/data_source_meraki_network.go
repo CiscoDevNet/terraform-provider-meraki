@@ -71,6 +71,10 @@ func (d *NetworkDataSource) Schema(ctx context.Context, req datasource.SchemaReq
 				MarkdownDescription: "Organization ID",
 				Required:            true,
 			},
+			"copy_from_network_id": schema.StringAttribute{
+				MarkdownDescription: "The ID of the network to copy configuration from. Other provided parameters will override the copied configuration, except type which must match this network`s type exactly. This attribute is only relevant when creating a new network.",
+				Computed:            true,
+			},
 			"name": schema.StringAttribute{
 				MarkdownDescription: "The name of the new network",
 				Optional:            true,

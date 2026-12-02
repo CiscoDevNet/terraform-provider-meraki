@@ -30,8 +30,8 @@ import (
 // Section below is generated&owned by "gen/generator.go". //template:begin testAccDataSource
 
 func TestAccDataSourceMerakiApplianceStaticRoute(t *testing.T) {
-	if os.Getenv("TF_VAR_test_org") == "" || os.Getenv("TF_VAR_test_network") == "" {
-		t.Skip("skipping test, set environment variable TF_VAR_test_org and TF_VAR_test_network")
+	if os.Getenv("TF_VAR_test_org") == "" || os.Getenv("TF_VAR_test_network") == "" || os.Getenv("TF_VAR_test_network_golden") == "" || os.Getenv("TF_VAR_test_appliance_1_serial") == "" {
+		t.Skip("skipping test, set environment variable TF_VAR_test_org and TF_VAR_test_network and TF_VAR_test_network_golden and TF_VAR_test_appliance_1_serial")
 	}
 	var checks []resource.TestCheckFunc
 	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_appliance_static_route.test", "enabled", "true"))
@@ -57,17 +57,48 @@ func TestAccDataSourceMerakiApplianceStaticRoute(t *testing.T) {
 const testAccDataSourceMerakiApplianceStaticRoutePrerequisitesConfig = `
 variable "test_org" {}
 variable "test_network" {}
+variable "test_network_golden" {}
+variable "test_appliance_1_serial" {}
 data "meraki_organization" "test" {
   name = var.test_org
 }
-resource "meraki_network" "test" {
+data "meraki_network" "test_golden_firmware" {
   organization_id = data.meraki_organization.test.id
-  name            = var.test_network
-  product_types   = ["switch", "wireless", "appliance"]
+  name            = var.test_network_golden
+}
+resource "meraki_network" "test" {
+  organization_id      = data.meraki_organization.test.id
+  name                 = var.test_network
+  product_types        = ["switch", "wireless", "appliance"]
+  copy_from_network_id = data.meraki_network.test_golden_firmware.id
+}
+resource "meraki_network_device_claim" "test" {
+  network_id = meraki_network.test.id
+  serials    = [var.test_appliance_1_serial]
 }
 resource "meraki_appliance_vlans_settings" "test" {
   network_id = meraki_network.test.id
   vlans_enabled = true
+}
+resource "meraki_organization_early_access_features_opt_in" "test_vrf" {
+  organization_id = data.meraki_organization.test.id
+  short_name      = "has_mx_vrf_26_1_early_access"
+}
+resource "meraki_appliance_routing_vrfs_settings" "test" {
+  organization_id = data.meraki_organization.test.id
+  enabled         = true
+  depends_on      = [
+    meraki_network_device_claim.test,
+  ]
+}
+resource "meraki_routing_vrf" "test" {
+  organization_id   = data.meraki_organization.test.id
+  name              = "test-vrf"
+  appliance_enabled = true
+  depends_on        = [
+    meraki_organization_early_access_features_opt_in.test_vrf,
+    meraki_appliance_routing_vrfs_settings.test,
+  ]
 }
 resource "meraki_appliance_vlan" "test" {
   network_id   = meraki_appliance_vlans_settings.test.network_id
@@ -75,6 +106,11 @@ resource "meraki_appliance_vlan" "test" {
   vlan_id      = "100"
   name         = "My VLAN"
   subnet       = "192.168.1.0/24"
+  vrf_id       = meraki_routing_vrf.test.id
+  depends_on   = [
+    meraki_network_device_claim.test,
+    meraki_appliance_vlans_settings.test,
+  ]
 }
 
 `
@@ -91,6 +127,7 @@ func testAccDataSourceMerakiApplianceStaticRouteConfig() string {
 	config += `  gateway_vlan_id = tonumber(meraki_appliance_vlan.test.vlan_id)` + "\n"
 	config += `  name = "My route"` + "\n"
 	config += `  subnet = "5.5.5.0/24"` + "\n"
+	config += `  vrf_id = meraki_routing_vrf.test.id` + "\n"
 	config += `}` + "\n"
 
 	config += `
@@ -111,6 +148,7 @@ func testAccNamedDataSourceMerakiApplianceStaticRouteConfig() string {
 	config += `  gateway_vlan_id = tonumber(meraki_appliance_vlan.test.vlan_id)` + "\n"
 	config += `  name = "My route"` + "\n"
 	config += `  subnet = "5.5.5.0/24"` + "\n"
+	config += `  vrf_id = meraki_routing_vrf.test.id` + "\n"
 	config += `}` + "\n"
 
 	config += `
