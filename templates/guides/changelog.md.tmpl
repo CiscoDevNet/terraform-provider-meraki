@@ -20,6 +20,7 @@ description: |-
 - Add early-access `applications`, `custom[].source_cidr`, `custom[].source_port`, `custom[].source_vlan_id`, `major_applications[].protocol`, `major_applications[].source_cidr`, `major_applications[].source_port`, `major_applications[].source_vlan_id` attributes to `meraki_appliance_traffic_shaping_vpn_exclusions` resource and data source, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/312)
 - Add `host_translations`, `nat_traversal_mode`, `nat_traversal_public_ip`, `nat_traversal_public_port`, `sgt_enabled` attributes to `meraki_appliance_site_to_site_vpn` resource and data source, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/319)
 - Add `confirmed` attribute to `meraki_appliance_site_to_site_vpn` resource, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/319)
+- Add `copy_from_network_id` attribute to `meraki_network` resource, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/325)
 
 ## 1.15.0
 
