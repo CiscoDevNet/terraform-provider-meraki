@@ -92,6 +92,20 @@ resource "meraki_network_device_claim" "test" {
   network_id = meraki_network.test.id
   serials    = [var.test_switch_1_serial]
 }
+resource "meraki_switch_access_policy" "test" {
+  network_id                         = meraki_network.test.id
+  host_mode                          = "Single-Host"
+  name                               = "Access policy #1"
+  radius_accounting_enabled          = false
+  radius_coa_support_enabled         = false
+  radius_testing_enabled             = true
+  url_redirect_walled_garden_enabled = false
+  radius_servers = [{
+    host   = "1.2.3.4"
+    port   = 22
+    secret = "secret"
+  }]
+}
 
 `
 
@@ -121,7 +135,8 @@ func testAccMerakiSwitchPortsConfig_all() string {
 	config += ` organization_id = data.meraki_organization.test.id` + "\n"
 	config += ` items = [{` + "\n"
 	config += `  port_id = "1"` + "\n"
-	config += `  access_policy_type = "Open"` + "\n"
+	config += `  access_policy_number = meraki_switch_access_policy.test.id` + "\n"
+	config += `  access_policy_type = "Custom access policy"` + "\n"
 	config += `  allowed_vlans = "1,3,5-10"` + "\n"
 	config += `  dai_trusted = false` + "\n"
 	config += `  enabled = true` + "\n"

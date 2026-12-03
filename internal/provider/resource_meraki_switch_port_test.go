@@ -39,7 +39,7 @@ func TestAccMerakiSwitchPort(t *testing.T) {
 	}
 	var checks []resource.TestCheckFunc
 	checks = append(checks, resource.TestCheckResourceAttr("meraki_switch_port.test", "port_id", "1"))
-	checks = append(checks, resource.TestCheckResourceAttr("meraki_switch_port.test", "access_policy_type", "Open"))
+	checks = append(checks, resource.TestCheckResourceAttr("meraki_switch_port.test", "access_policy_type", "Custom access policy"))
 	checks = append(checks, resource.TestCheckResourceAttr("meraki_switch_port.test", "allowed_vlans", "1,3,5-10"))
 	checks = append(checks, resource.TestCheckResourceAttr("meraki_switch_port.test", "dai_trusted", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("meraki_switch_port.test", "enabled", "true"))
@@ -74,15 +74,6 @@ func TestAccMerakiSwitchPort(t *testing.T) {
 		ImportStateIdFunc:       merakiSwitchPortImportStateIdFunc("meraki_switch_port.test"),
 		ImportStateVerifyIgnore: importStateVerifyIgnore,
 		Check:                   resource.ComposeTestCheckFunc(checks...),
-	})
-	steps = append(steps, resource.TestStep{
-		Config: testAccMerakiSwitchPortPrerequisitesConfig + testAccSwitchPortConfigAdditional0,
-	})
-	steps = append(steps, resource.TestStep{
-		Config: testAccMerakiSwitchPortPrerequisitesConfig + testAccSwitchPortConfigAdditional1,
-	})
-	steps = append(steps, resource.TestStep{
-		Config: testAccMerakiSwitchPortPrerequisitesConfig + testAccSwitchPortConfigAdditional2,
 	})
 
 	resource.Test(t, resource.TestCase{
@@ -129,6 +120,20 @@ resource "meraki_network_device_claim" "test" {
   network_id = meraki_network.test.id
   serials    = [var.test_switch_1_serial]
 }
+resource "meraki_switch_access_policy" "test" {
+  network_id                         = meraki_network.test.id
+  host_mode                          = "Single-Host"
+  name                               = "Access policy #1"
+  radius_accounting_enabled          = false
+  radius_coa_support_enabled         = false
+  radius_testing_enabled             = true
+  url_redirect_walled_garden_enabled = false
+  radius_servers = [{
+    host   = "1.2.3.4"
+    port   = 22
+    secret = "secret"
+  }]
+}
 
 `
 
@@ -152,7 +157,8 @@ func testAccMerakiSwitchPortConfig_all() string {
 	config := `resource "meraki_switch_port" "test" {` + "\n"
 	config += `  serial = tolist(meraki_network_device_claim.test.serials)[0]` + "\n"
 	config += `  port_id = "1"` + "\n"
-	config += `  access_policy_type = "Open"` + "\n"
+	config += `  access_policy_number = meraki_switch_access_policy.test.id` + "\n"
+	config += `  access_policy_type = "Custom access policy"` + "\n"
 	config += `  allowed_vlans = "1,3,5-10"` + "\n"
 	config += `  dai_trusted = false` + "\n"
 	config += `  enabled = true` + "\n"
@@ -175,35 +181,5 @@ func testAccMerakiSwitchPortConfig_all() string {
 // End of section. //template:end testAccConfigAll
 
 // Section below is generated&owned by "gen/generator.go". //template:begin testAccConfigAdditional
-
-const testAccSwitchPortConfigAdditional0 = `
-resource "meraki_switch_port" "test" {
-  serial  = tolist(meraki_network_device_claim.test.serials)[0]
-  port_id = "1"
-  enabled = false
-}
-`
-
-const testAccSwitchPortConfigAdditional1 = `
-resource "meraki_switch_port" "test" {
-  serial                      = tolist(meraki_network_device_claim.test.serials)[0]
-  port_id                     = "1"
-  enabled                     = false
-  access_policy_type          = "Sticky MAC allow list"
-  sticky_mac_allow_list_limit = 5
-  sticky_mac_allow_list       = ["34:56:fe:ce:8e:b0"]
-}
-`
-
-const testAccSwitchPortConfigAdditional2 = `
-resource "meraki_switch_port" "test" {
-  serial                      = tolist(meraki_network_device_claim.test.serials)[0]
-  port_id                     = "1"
-  enabled                     = true
-  access_policy_type          = "Sticky MAC allow list"
-  sticky_mac_allow_list_limit = 5
-  sticky_mac_allow_list       = ["34:56:fe:ce:8e:b0"]
-}
-`
 
 // End of section. //template:end testAccConfigAdditional
