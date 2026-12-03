@@ -35,7 +35,7 @@ func TestAccDataSourceMerakiSwitchPort(t *testing.T) {
 	}
 	var checks []resource.TestCheckFunc
 	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_switch_port.test", "port_id", "1"))
-	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_switch_port.test", "access_policy_type", "Sticky MAC allow list"))
+	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_switch_port.test", "access_policy_type", "Open"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_switch_port.test", "allowed_vlans", "1,3,5-10"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_switch_port.test", "dai_trusted", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_switch_port.test", "enabled", "true"))
@@ -44,7 +44,6 @@ func TestAccDataSourceMerakiSwitchPort(t *testing.T) {
 	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_switch_port.test", "name", "My switch port"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_switch_port.test", "poe_enabled", "false"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_switch_port.test", "rstp_enabled", "true"))
-	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_switch_port.test", "sticky_mac_allow_list_limit", "5"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_switch_port.test", "stp_guard", "disabled"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_switch_port.test", "type", "access"))
 	checks = append(checks, resource.TestCheckResourceAttr("data.meraki_switch_port.test", "udld", "Alert only"))
@@ -94,7 +93,7 @@ func testAccDataSourceMerakiSwitchPortConfig() string {
 	config := `resource "meraki_switch_port" "test" {` + "\n"
 	config += `  serial = tolist(meraki_network_device_claim.test.serials)[0]` + "\n"
 	config += `  port_id = "1"` + "\n"
-	config += `  access_policy_type = "Sticky MAC allow list"` + "\n"
+	config += `  access_policy_type = "Open"` + "\n"
 	config += `  allowed_vlans = "1,3,5-10"` + "\n"
 	config += `  dai_trusted = false` + "\n"
 	config += `  enabled = true` + "\n"
@@ -103,14 +102,12 @@ func testAccDataSourceMerakiSwitchPortConfig() string {
 	config += `  name = "My switch port"` + "\n"
 	config += `  poe_enabled = false` + "\n"
 	config += `  rstp_enabled = true` + "\n"
-	config += `  sticky_mac_allow_list_limit = 5` + "\n"
 	config += `  stp_guard = "disabled"` + "\n"
 	config += `  type = "access"` + "\n"
 	config += `  udld = "Alert only"` + "\n"
 	config += `  vlan = 10` + "\n"
 	config += `  voice_vlan = 20` + "\n"
 	config += `  profile_enabled = false` + "\n"
-	config += `  sticky_mac_allow_list = ["34:56:fe:ce:8e:b0"]` + "\n"
 	config += `  tags = ["tag1"]` + "\n"
 	config += `}` + "\n"
 

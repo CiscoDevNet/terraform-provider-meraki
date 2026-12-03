@@ -31,7 +31,7 @@ attributes:
   - model_name: accessPolicyType
     type: String
     description: The type of the access policy of the switch port. Only applicable to access ports. Can be one of `Open`, `Custom access policy`, `MAC allow list` or `Sticky MAC allow list`.
-    example: Sticky MAC allow list
+    example: Open
     enum_values: [Custom access policy, MAC allow list, Open, Sticky MAC allow list]
     destroy_value: '"Open"'
   - model_name: adaptivePolicyGroupId
@@ -94,6 +94,7 @@ attributes:
     example: "true"
   - model_name: stickyMacAllowListLimit
     type: Int64
+    exclude_test: true
     description: The maximum number of MAC addresses for sticky MAC allow list. Only applicable when `accessPolicyType` is `Sticky MAC allow list`.
     example: "5"
   - model_name: stormControlEnabled
@@ -169,6 +170,7 @@ attributes:
   - model_name: stickyMacAllowList
     type: Set
     element_type: String
+    exclude_test: true
     description: The initial list of MAC addresses for sticky Mac allow list. Only applicable when `accessPolicyType` is `Sticky MAC allow list`.
     example: 34:56:fe:ce:8e:b0
   - model_name: tags
@@ -189,3 +191,28 @@ test_prerequisites: |
     network_id = meraki_network.test.id
     serials    = [var.test_switch_1_serial]
   }
+additional_tests:
+  - |-
+    resource "meraki_switch_port" "test" {
+      serial  = tolist(meraki_network_device_claim.test.serials)[0]
+      port_id = "1"
+      enabled = false
+    }
+  - |-
+    resource "meraki_switch_port" "test" {
+      serial                      = tolist(meraki_network_device_claim.test.serials)[0]
+      port_id                     = "1"
+      enabled                     = false
+      access_policy_type          = "Sticky MAC allow list"
+      sticky_mac_allow_list_limit = 5
+      sticky_mac_allow_list       = ["34:56:fe:ce:8e:b0"]
+    }
+  - |-
+    resource "meraki_switch_port" "test" {
+      serial                      = tolist(meraki_network_device_claim.test.serials)[0]
+      port_id                     = "1"
+      enabled                     = true
+      access_policy_type          = "Sticky MAC allow list"
+      sticky_mac_allow_list_limit = 5
+      sticky_mac_allow_list       = ["34:56:fe:ce:8e:b0"]
+    }
