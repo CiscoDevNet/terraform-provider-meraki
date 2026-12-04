@@ -25,13 +25,13 @@ attributes:
     example: "1"
   - model_name: accessPolicyNumber
     type: Int64
-    exclude_test: true
     description: The number of a custom access policy to configure on the switch port. Only applicable when `accessPolicyType` is `Custom access policy`.
     example: "2"
+    test_value: meraki_switch_access_policy.test.id
   - model_name: accessPolicyType
     type: String
     description: The type of the access policy of the switch port. Only applicable to access ports. Can be one of `Open`, `Custom access policy`, `MAC allow list` or `Sticky MAC allow list`.
-    example: Sticky MAC allow list
+    example: Custom access policy
     enum_values: [Custom access policy, MAC allow list, Open, Sticky MAC allow list]
     destroy_value: '"Open"'
   - model_name: adaptivePolicyGroupId
@@ -94,6 +94,7 @@ attributes:
     example: "true"
   - model_name: stickyMacAllowListLimit
     type: Int64
+    exclude_test: true
     description: The maximum number of MAC addresses for sticky MAC allow list. Only applicable when `accessPolicyType` is `Sticky MAC allow list`.
     example: "5"
   - model_name: stormControlEnabled
@@ -169,6 +170,7 @@ attributes:
   - model_name: stickyMacAllowList
     type: Set
     element_type: String
+    exclude_test: true
     description: The initial list of MAC addresses for sticky Mac allow list. Only applicable when `accessPolicyType` is `Sticky MAC allow list`.
     example: 34:56:fe:ce:8e:b0
   - model_name: tags
@@ -188,4 +190,18 @@ test_prerequisites: |
   resource "meraki_network_device_claim" "test" {
     network_id = meraki_network.test.id
     serials    = [var.test_switch_1_serial]
+  }
+  resource "meraki_switch_access_policy" "test" {
+    network_id                         = meraki_network.test.id
+    host_mode                          = "Single-Host"
+    name                               = "Access policy #1"
+    radius_accounting_enabled          = false
+    radius_coa_support_enabled         = false
+    radius_testing_enabled             = true
+    url_redirect_walled_garden_enabled = false
+    radius_servers = [{
+      host   = "1.2.3.4"
+      port   = 22
+      secret = "secret"
+    }]
   }

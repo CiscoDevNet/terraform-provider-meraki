@@ -92,6 +92,20 @@ resource "meraki_network_device_claim" "test" {
   network_id = meraki_network.test.id
   serials    = [var.test_switch_1_serial]
 }
+resource "meraki_switch_access_policy" "test" {
+  network_id                         = meraki_network.test.id
+  host_mode                          = "Single-Host"
+  name                               = "Access policy #1"
+  radius_accounting_enabled          = false
+  radius_coa_support_enabled         = false
+  radius_testing_enabled             = true
+  url_redirect_walled_garden_enabled = false
+  radius_servers = [{
+    host   = "1.2.3.4"
+    port   = 22
+    secret = "secret"
+  }]
+}
 
 `
 
@@ -121,7 +135,8 @@ func testAccMerakiSwitchPortsConfig_all() string {
 	config += ` organization_id = data.meraki_organization.test.id` + "\n"
 	config += ` items = [{` + "\n"
 	config += `  port_id = "1"` + "\n"
-	config += `  access_policy_type = "Sticky MAC allow list"` + "\n"
+	config += `  access_policy_number = meraki_switch_access_policy.test.id` + "\n"
+	config += `  access_policy_type = "Custom access policy"` + "\n"
 	config += `  allowed_vlans = "1,3,5-10"` + "\n"
 	config += `  dai_trusted = false` + "\n"
 	config += `  enabled = true` + "\n"
@@ -130,14 +145,12 @@ func testAccMerakiSwitchPortsConfig_all() string {
 	config += `  name = "My switch port"` + "\n"
 	config += `  poe_enabled = false` + "\n"
 	config += `  rstp_enabled = true` + "\n"
-	config += `  sticky_mac_allow_list_limit = 5` + "\n"
 	config += `  stp_guard = "disabled"` + "\n"
 	config += `  type = "access"` + "\n"
 	config += `  udld = "Alert only"` + "\n"
 	config += `  vlan = 10` + "\n"
 	config += `  voice_vlan = 20` + "\n"
 	config += `  profile_enabled = false` + "\n"
-	config += `  sticky_mac_allow_list = ["34:56:fe:ce:8e:b0"]` + "\n"
 	config += `  tags = ["tag1"]` + "\n"
 	config += ` }]` + "\n"
 	config += `}` + "\n"

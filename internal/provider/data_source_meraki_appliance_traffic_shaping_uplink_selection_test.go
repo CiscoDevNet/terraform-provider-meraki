@@ -89,11 +89,18 @@ resource "meraki_organization_early_access_features_opt_in" "test_vrf" {
 resource "meraki_appliance_routing_vrfs_settings" "test" {
   organization_id = data.meraki_organization.test.id
   enabled         = true
+  depends_on      = [
+    meraki_network_device_claim.test,
+  ]
 }
 resource "meraki_routing_vrf" "test" {
   organization_id   = data.meraki_organization.test.id
   name              = "test-vrf"
   appliance_enabled = true
+  depends_on        = [
+    meraki_organization_early_access_features_opt_in.test_vrf,
+    meraki_appliance_routing_vrfs_settings.test,
+  ]
 }
 
 `
