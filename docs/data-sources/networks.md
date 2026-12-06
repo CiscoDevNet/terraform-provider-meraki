@@ -34,6 +34,7 @@ data "meraki_networks" "example" {
 
 Read-Only:
 
+- `copy_from_network_id` (String) The ID of the network to copy configuration from. Other provided parameters will override the copied configuration, except type which must match this network`s type exactly. This attribute is only relevant when creating a new network.
 - `id` (String) The id of the object
 - `name` (String) The name of the new network
 - `notes` (String) Add any notes or additional information about this network here.

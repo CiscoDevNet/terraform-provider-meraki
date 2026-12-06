@@ -7,8 +7,7 @@ no_update: false
 no_delete: false
 data_source_name_query: true
 doc_category: Networks
-test_variables: [test_org, test_network]
-ignore_attributes: [copyFromNetworkId]
+test_variables: [test_org, test_network, test_network_golden]
 attributes:
   - tf_name: organization_id
     type: String
@@ -16,6 +15,12 @@ attributes:
     description: Organization ID
     example: "123456"
     test_value: data.meraki_organization.test.id
+  - model_name: copyFromNetworkId
+    type: String
+    write_only: true
+    description: The ID of the network to copy configuration from. Other provided parameters will override the copied configuration, except type which must match this network`s type exactly. This attribute is only relevant when creating a new network.
+    example: N_24329156
+    test_value: data.meraki_network.test_golden_firmware.id
   - model_name: name
     type: String
     mandatory: true
@@ -44,4 +49,8 @@ attributes:
 test_prerequisites: |
   data "meraki_organization" "test" {
     name = var.test_org
+  }
+  data "meraki_network" "test_golden_firmware" {
+    organization_id = data.meraki_organization.test.id
+    name            = var.test_network_golden
   }

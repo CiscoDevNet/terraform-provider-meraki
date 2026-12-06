@@ -79,7 +79,7 @@ jobs:
     needs: [detect-changes]
     if: needs.detect-changes.outputs.run_tests == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 210
     strategy:
       fail-fast: true
       max-parallel: 1
@@ -103,6 +103,7 @@ jobs:
           MERAKI_API_KEY: ${{ secrets.MERAKI_API_KEY }}
           TF_VAR_test_org: ${{ secrets.TF_VAR_test_org }}
           TF_VAR_test_network: ${{ secrets.TF_VAR_test_network }}
+          TF_VAR_test_network_2: ${{ secrets.TF_VAR_test_network_2 }}
         run: go run internal/cleanup/main.go
       - name: Run acceptance tests
         env:
@@ -112,6 +113,8 @@ jobs:
           MERAKI_RETRIES: "6"
           TF_VAR_test_org: ${{ secrets.TF_VAR_test_org }}
           TF_VAR_test_network: ${{ secrets.TF_VAR_test_network }}
+          TF_VAR_test_network_2: ${{ secrets.TF_VAR_test_network_2 }}
+          TF_VAR_test_network_golden: ${{ secrets.TF_VAR_test_network_golden }}
           TF_VAR_test_switch_1_serial: ${{ secrets.TF_VAR_test_switch_1_serial }}
           TF_VAR_test_switch_2_serial: ${{ secrets.TF_VAR_test_switch_2_serial }}
           TF_VAR_test_switch_3_serial: ${{ secrets.TF_VAR_test_switch_3_serial }}
@@ -123,10 +126,10 @@ jobs:
         run: |
           if [[ "${{ needs.detect-changes.outputs.run_all }}" == "true" ]]; then
             echo "Running all tests..."
-            go test -v -cover -timeout 160m ./internal/provider/
+            go test -v -cover -timeout 190m ./internal/provider/
           else
             echo "Running selective tests..."
             echo "Pattern: ${{ needs.detect-changes.outputs.test_pattern }}"
-            go test -v -cover -timeout 160m -run '${{ needs.detect-changes.outputs.test_pattern }}' ./internal/provider/
+            go test -v -cover -timeout 190m -run '${{ needs.detect-changes.outputs.test_pattern }}' ./internal/provider/
           fi
-        timeout-minutes: 170
+        timeout-minutes: 200

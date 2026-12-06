@@ -34,13 +34,14 @@ import (
 // Section below is generated&owned by "gen/generator.go". //template:begin types
 
 type Network struct {
-	Id             types.String `tfsdk:"id"`
-	OrganizationId types.String `tfsdk:"organization_id"`
-	Name           types.String `tfsdk:"name"`
-	Notes          types.String `tfsdk:"notes"`
-	TimeZone       types.String `tfsdk:"time_zone"`
-	ProductTypes   types.Set    `tfsdk:"product_types"`
-	Tags           types.Set    `tfsdk:"tags"`
+	Id                types.String `tfsdk:"id"`
+	OrganizationId    types.String `tfsdk:"organization_id"`
+	CopyFromNetworkId types.String `tfsdk:"copy_from_network_id"`
+	Name              types.String `tfsdk:"name"`
+	Notes             types.String `tfsdk:"notes"`
+	TimeZone          types.String `tfsdk:"time_zone"`
+	ProductTypes      types.Set    `tfsdk:"product_types"`
+	Tags              types.Set    `tfsdk:"tags"`
 }
 
 type NetworkIdentity struct {
@@ -62,6 +63,9 @@ func (data Network) getPath() string {
 
 func (data Network) toBody(ctx context.Context, state Network) string {
 	body := ""
+	if !data.CopyFromNetworkId.IsNull() {
+		body, _ = sjson.Set(body, "copyFromNetworkId", data.CopyFromNetworkId.ValueString())
+	}
 	if !data.Name.IsNull() {
 		body, _ = sjson.Set(body, "name", data.Name.ValueString())
 	}

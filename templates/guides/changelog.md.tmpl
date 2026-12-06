@@ -11,6 +11,24 @@ description: |-
 
 - Fix `meraki_appliance_firewall_multicast_forwarding`, `meraki_appliance_traffic_shaping_vpn_exclusions`, `meraki_network_wireless_radio_rrm`, `meraki_wireless_air_marshal_rule`, `meraki_wireless_air_marshal_settings`, `meraki_wireless_location_scanning`, `meraki_wireless_ssid_open_roaming` and `meraki_wireless_zigbee` resources being removed from state and re-created on every run when their organization-level read endpoint returns 404, for example for an API key without organization access. `terraform plan` now fails with the API error instead, so these resources need organization read access, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/300)
 
+## 1.17.0
+
+- Add `copy_from_network_id` attribute to `meraki_network` resource, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/325)
+
+## 1.16.0
+
+- Fix `group_policy_id` attribute of `meraki_appliance_vlan` resource not being cleared via the API when removed from config, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/289)
+- Add `meraki_appliance_routing_vrfs_settings` resource and data source, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/292)
+- Add `meraki_routing_vrf` resource and data source, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/292)
+- Add `meraki_appliance_vpn_site_to_site_hub_vrfs` resource and data source, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/292)
+- Add `vrf_id`, `sgt_id`, `uplinks` attributes to `meraki_appliance_vlan` resource and data source, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/292)
+- Add `vrf_id` attribute to `meraki_appliance_single_lan` resource and data source, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/292)
+- Add `vrf_id` attribute to `meraki_appliance_static_route` resource and data source, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/292)
+- Add `vpn_traffic_uplink_preferences[].vrf_id`, `wan_traffic_uplink_preferences[].vrf_id` attributes to `meraki_appliance_traffic_shaping_uplink_selection` resource and data source, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/292)
+- Add early-access `applications`, `custom[].source_cidr`, `custom[].source_port`, `custom[].source_vlan_id`, `major_applications[].protocol`, `major_applications[].source_cidr`, `major_applications[].source_port`, `major_applications[].source_vlan_id` attributes to `meraki_appliance_traffic_shaping_vpn_exclusions` resource and data source, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/312)
+- Add `host_translations`, `nat_traversal_mode`, `nat_traversal_public_ip`, `nat_traversal_public_port`, `sgt_enabled` attributes to `meraki_appliance_site_to_site_vpn` resource and data source, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/319)
+- Add `confirmed` attribute to `meraki_appliance_site_to_site_vpn` resource, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/319)
+
 ## 1.15.0
 
 - Add `meraki_appliance_umbrella_account` resource

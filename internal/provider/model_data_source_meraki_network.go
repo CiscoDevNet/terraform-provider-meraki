@@ -41,13 +41,14 @@ import (
 // Section below is generated&owned by "gen/generator.go". //template:begin types
 
 type DataSourceNetwork struct {
-	Id             types.String `tfsdk:"id"`
-	OrganizationId types.String `tfsdk:"organization_id"`
-	Name           types.String `tfsdk:"name"`
-	Notes          types.String `tfsdk:"notes"`
-	TimeZone       types.String `tfsdk:"time_zone"`
-	ProductTypes   types.Set    `tfsdk:"product_types"`
-	Tags           types.Set    `tfsdk:"tags"`
+	Id                types.String `tfsdk:"id"`
+	OrganizationId    types.String `tfsdk:"organization_id"`
+	CopyFromNetworkId types.String `tfsdk:"copy_from_network_id"`
+	Name              types.String `tfsdk:"name"`
+	Notes             types.String `tfsdk:"notes"`
+	TimeZone          types.String `tfsdk:"time_zone"`
+	ProductTypes      types.Set    `tfsdk:"product_types"`
+	Tags              types.Set    `tfsdk:"tags"`
 }
 
 // End of section. //template:end types
