@@ -143,6 +143,7 @@ provider "meraki" {
   base_url = "%s/api/v1"
   api_key  = "dummy-api-key"
   retries  = 0
+  restore_original_state_on_destroy = false
 }
 
 resource %q "test" {
