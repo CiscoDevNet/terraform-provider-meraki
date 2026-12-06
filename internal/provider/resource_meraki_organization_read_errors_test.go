@@ -20,8 +20,10 @@ package provider
 import (
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"regexp"
 	"strings"
 	"sync"
@@ -135,7 +137,7 @@ func TestUnitMerakiOrganizationReadErrors(t *testing.T) {
 			api := newFakeOrgReadAPI(t, r.writePath, r.orgPath, r.orgBody)
 			srv := httptest.NewServer(api)
 			defer srv.Close()
-			if !strings.HasPrefix(srv.URL, "http://127.0.0.1:") {
+			if !isLoopbackURL(srv.URL) {
 				t.Fatalf("fake API must be local, got %s", srv.URL)
 			}
 			config := fmt.Sprintf(`
@@ -160,7 +162,7 @@ resource %q "test" {
 					{
 						PreConfig:   func() { api.set(http.StatusOK, http.StatusNotFound) },
 						Config:      config,
-						ExpectError: regexp.MustCompile(`StatusCode\s+404`),
+						ExpectError: regexp.MustCompile(`(?s)Failed\s+to\s+retrieve\s+.+?\(GET\),\s+got\s+error:.*?StatusCode\s+404`),
 					},
 					// Access restored: the resource is still in the state, so nothing changes
 					{
@@ -186,6 +188,20 @@ resource %q "test" {
 			})
 		})
 	}
+}
+
+// isLoopbackURL reports whether rawURL is an http URL whose host is a loopback IP address (IPv4 or IPv6)
+func isLoopbackURL(rawURL string) bool {
+	u, err := url.Parse(rawURL)
+	if err != nil || u.Scheme != "http" {
+		return false
+	}
+	host, _, err := net.SplitHostPort(u.Host)
+	if err != nil {
+		return false
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
 }
 
 // orgItems wraps the written settings as the only item of an organization-level list response
@@ -242,7 +258,11 @@ func (f *fakeOrgReadAPI) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	case r.Method == http.MethodGet && path == f.orgPath:
 		if f.orgStatus != http.StatusOK {
 			w.WriteHeader(f.orgStatus)
-			fmt.Fprint(w, `{"errors":["Not found"]}`)
+			if f.orgStatus == http.StatusBadRequest {
+				fmt.Fprint(w, `{"errors":["Bad request"]}`)
+			} else {
+				fmt.Fprint(w, `{"errors":["Not found"]}`)
+			}
 			return
 		}
 		fmt.Fprint(w, f.orgBody(f.written))
