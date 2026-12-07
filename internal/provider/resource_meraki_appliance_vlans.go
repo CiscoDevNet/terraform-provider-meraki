@@ -175,7 +175,7 @@ func (r *ApplianceVLANsResource) Schema(ctx context.Context, req resource.Schema
 									},
 									"name": schema.StringAttribute{
 										MarkdownDescription: helpers.NewAttributeDescription("The name of the client").String,
-										Required:            true,
+										Optional:            true,
 									},
 								},
 							},
