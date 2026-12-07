@@ -22,11 +22,9 @@ package main
 import (
 	"bufio"
 	"bytes"
-	"flag"
 	"fmt"
 	"log"
 	"os"
-	"os/exec"
 	"path"
 	"path/filepath"
 	"regexp"
@@ -275,52 +273,7 @@ func renderTemplate(templatePath, outputPath string, config interface{}) {
 	f.Write(output.Bytes())
 }
 
-func updateDefinitions() {
-	files, _ := os.ReadDir(definitionsPath)
-
-	for _, filename := range files {
-		path := filepath.Join(definitionsPath, filename.Name())
-		fileBytes, err := os.ReadFile(path)
-		if err != nil {
-			log.Fatalf("Error reading file %q: %v", path, err)
-		}
-
-		config, err := yamlconfig.NewYamlConfig(fileBytes)
-		if err != nil {
-			log.Fatalf("Error parsing %q: %v", path, err)
-		}
-
-		if config.SpecEndpoint == "" {
-			continue
-		}
-
-		args := []string{"run", "gen/definition.go", config.SpecEndpoint, config.Name}
-		if config.EarlyAccess {
-			args = append(args, "--early-access")
-		}
-		cmd := exec.Command("go", args...)
-		if out, err := cmd.CombinedOutput(); err != nil {
-			// Endpoints missing from the pinned specs (e.g. added in a newer
-			// spec, or removed from the API) don't fail the whole update
-			if strings.Contains(string(out), "failed to find endpoint in spec") {
-				fmt.Fprintf(os.Stderr, "WARNING: definition '%s' not updated: %s", config.Name, out)
-				continue
-			}
-			log.Fatalf("Error creating definition '%s' for endpoint '%s': %s, %+v", config.SpecEndpoint, config.Name, out, err)
-		}
-	}
-}
-
 func main() {
-	var allFlag bool
-	flag.BoolVar(&allFlag, "a", false, "Update all existing definitions from OpenAPI spec")
-	flag.Parse()
-
-	if allFlag {
-		updateDefinitions()
-		return
-	}
-
 	resourceName := ""
 	if len(os.Args) == 3 {
 		resourceName = os.Args[2]

@@ -23,8 +23,12 @@ import (
 	"bufio"
 	"bytes"
 	"encoding/json"
+	"errors"
+	"flag"
 	"fmt"
+	"log"
 	"os"
+	"path/filepath"
 	"regexp"
 	"slices"
 	"sort"
@@ -41,14 +45,22 @@ const specPath = "./gen/models/spec3.json"
 const betaSpecPath = "./gen/models/beta_spec3.json"
 const definitionsPath = "./gen/definitions/"
 
+// errEndpointNotFound is returned when the endpoint exists in neither spec
+var errEndpointNotFound = errors.New("failed to find endpoint in spec")
+
 var usePutSchema = [...]string{"/networks/{networkId}/appliance/vlans/{vlanId}"}
 
 const usage = `
-Usage: go run gen/definition.go <endpoint> <resource_name>
+Usage: go run gen/definition.go [-early-access] <endpoint> <resource_name>
+       go run gen/definition.go -a
 
 Arguments:
   endpoint      The specific endpoint that is to be converted to generator specification
   resource_name The name that will be given to the resource
+
+Flags:
+  -a             Update all existing definitions from the OpenAPI spec
+  -early-access  Use the beta spec for the endpoint
 
 Example:
   go run gen/definition.go "/networks/{networkId}/groupPolicies/{groupPolicyId}" "Network Group Policy"`
@@ -101,20 +113,64 @@ func P[T any](v T) *T {
 }
 
 func main() {
-	if len(os.Args) < 3 {
-		fmt.Println("Error: Insufficient number of arguments")
-		fmt.Println(usage)
+	log.SetFlags(0)
+	updateAll := flag.Bool("a", false, "")
+	earlyAccess := flag.Bool("early-access", false, "")
+	flag.Usage = func() { fmt.Fprintln(os.Stderr, usage) }
+	flag.Parse()
+	if (*updateAll && flag.NArg() != 0) || (!*updateAll && flag.NArg() != 2) {
+		fmt.Fprintln(os.Stderr, "Error: Invalid arguments")
+		flag.Usage()
 		os.Exit(1)
 	}
 
-	endpointPath := os.Args[1]
-	resourceName := os.Args[2]
-	earlyAccess := len(os.Args) > 3 && os.Args[3] == "--early-access"
+	spec, betaSpec := loadSpecs()
 
-	generateDefinition(endpointPath, resourceName, earlyAccess)
+	if *updateAll {
+		updateDefinitions(spec, betaSpec)
+		return
+	}
+
+	endpointPath := flag.Arg(0)
+	resourceName := flag.Arg(1)
+	err := generateDefinition(spec, betaSpec, endpointPath, resourceName, *earlyAccess)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
+		os.Exit(1)
+	}
 }
 
-func generateDefinition(endpointPath, resourceName string, earlyAccess bool) {
+// updateDefinitions refreshes all existing definitions from the OpenAPI specs
+func updateDefinitions(spec, betaSpec interface{}) {
+	files, _ := os.ReadDir(definitionsPath)
+	for _, filename := range files {
+		path := filepath.Join(definitionsPath, filename.Name())
+		fileBytes, err := os.ReadFile(path)
+		if err != nil {
+			log.Fatalf("Error: failed to read %q: %v", path, err)
+		}
+
+		config, err := yamlconfig.NewYamlConfig(fileBytes)
+		if err != nil {
+			log.Fatalf("Error: failed to parse %q: %v", path, err)
+		}
+
+		if config.SpecEndpoint == "" {
+			continue
+		}
+
+		err = generateDefinition(spec, betaSpec, config.SpecEndpoint, config.Name, config.EarlyAccess)
+		// Endpoints missing from the pinned specs (e.g. added in a newer
+		// spec, or removed from the API) don't fail the whole update
+		if errors.Is(err, errEndpointNotFound) {
+			log.Printf("WARNING: definition '%s' not updated: %v", config.Name, err)
+		} else if err != nil {
+			log.Fatalf("Error: failed to update definition '%s': %v", config.Name, err)
+		}
+	}
+}
+
+func loadSpecs() (spec, betaSpec interface{}) {
 	specData, err := os.ReadFile(specPath)
 	if err != nil {
 		fmt.Printf("Error reading OpenAPI spec file: %v\n", err)
@@ -128,7 +184,6 @@ func generateDefinition(endpointPath, resourceName string, earlyAccess bool) {
 	}
 
 	// Load the OpenAPI spec
-	var spec interface{}
 	if strings.HasSuffix(specPath, ".json") {
 		err = json.Unmarshal(specData, &spec)
 	} else {
@@ -140,7 +195,6 @@ func generateDefinition(endpointPath, resourceName string, earlyAccess bool) {
 	}
 
 	// Load the OpenAPI beta spec
-	var betaSpec interface{}
 	if strings.HasSuffix(betaSpecPath, ".json") {
 		err = json.Unmarshal(betaSpecData, &betaSpec)
 	} else {
@@ -151,11 +205,14 @@ func generateDefinition(endpointPath, resourceName string, earlyAccess bool) {
 		os.Exit(1)
 	}
 
+	return spec, betaSpec
+}
+
+func generateDefinition(spec, betaSpec interface{}, endpointPath, resourceName string, earlyAccess bool) error {
 	config := yamlconfig.YamlConfigP{}
 	urlResult, err := parseUrl(endpointPath, spec, betaSpec, earlyAccess)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Error: %v\n", err)
-		os.Exit(1)
+		return err
 	}
 
 	var example map[string]interface{}
@@ -310,6 +367,7 @@ func generateDefinition(endpointPath, resourceName string, earlyAccess bool) {
 	}
 	writeString := fmt.Sprint(comments + yamlBytes.String())
 	os.WriteFile(outputPath, []byte(writeString), 0644)
+	return nil
 }
 
 func toStringSlice(i []interface{}) []string {
@@ -440,7 +498,7 @@ func parseUrl(url string, spec interface{}, betaSpec interface{}, forceEarlyAcce
 	}
 
 	if !hasPost && !hasShortPost && !hasPut && !hasShortPut && !hasGet && !hasShortGet && !hasDelete && !hasShortDelete {
-		return ret, fmt.Errorf("failed to find endpoint in spec: %q (searched %s and %s)", url, specPath, betaSpecPath)
+		return ret, fmt.Errorf("%w: %q (searched %s and %s)", errEndpointNotFound, url, specPath, betaSpecPath)
 	}
 
 	if forceEarlyAccess {
