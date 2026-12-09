@@ -106,9 +106,9 @@ func TestNetworkGroupPolicyIdentityDoesNotOverwriteManagedForceDelete(t *testing
 	if !managed.ForceDelete.Equal(types.BoolValue(false)) {
 		t.Fatalf("managed force_delete = %s, want false", managed.ForceDelete)
 	}
-	imported := &NetworkGroupPolicy{ForceDelete: types.BoolNull()}
-	imported.fromIdentity(ctx, identity)
-	if !imported.ForceDelete.Equal(types.BoolValue(true)) {
-		t.Fatalf("import force_delete = %s, want true", imported.ForceDelete)
+	omitted := &NetworkGroupPolicy{ForceDelete: types.BoolNull()}
+	omitted.fromIdentity(ctx, identity)
+	if !omitted.ForceDelete.IsNull() {
+		t.Fatalf("omitted force_delete = %s, want null", omitted.ForceDelete)
 	}
 }
