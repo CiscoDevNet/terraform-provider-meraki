@@ -1129,7 +1129,8 @@ func (data *NetworkGroupPolicyIdentity) toIdentity(ctx context.Context, plan *Ne
 
 func (data *NetworkGroupPolicy) fromIdentity(ctx context.Context, identity *NetworkGroupPolicyIdentity) {
 	data.NetworkId = identity.NetworkId
-	if !identity.ForceDelete.IsNull() && !identity.ForceDelete.IsUnknown() {
+	if (data.ForceDelete.IsNull() || data.ForceDelete.IsUnknown()) &&
+		!identity.ForceDelete.IsNull() && !identity.ForceDelete.IsUnknown() {
 		data.ForceDelete = identity.ForceDelete
 	}
 	data.Id = identity.Id

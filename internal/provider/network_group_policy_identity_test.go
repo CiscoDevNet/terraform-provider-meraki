@@ -93,3 +93,22 @@ func TestNetworkGroupPolicyUpdatePreservesImportedIdentity(t *testing.T) {
 		t.Errorf("force_delete identity = %s, want %s", got.ForceDelete, original.ForceDelete)
 	}
 }
+
+func TestNetworkGroupPolicyIdentityDoesNotOverwriteManagedForceDelete(t *testing.T) {
+	ctx := context.Background()
+	identity := &NetworkGroupPolicyIdentity{
+		NetworkId:   types.StringValue("L_123"),
+		Id:          types.StringValue("117"),
+		ForceDelete: types.BoolValue(true),
+	}
+	managed := &NetworkGroupPolicy{ForceDelete: types.BoolValue(false)}
+	managed.fromIdentity(ctx, identity)
+	if !managed.ForceDelete.Equal(types.BoolValue(false)) {
+		t.Fatalf("managed force_delete = %s, want false", managed.ForceDelete)
+	}
+	imported := &NetworkGroupPolicy{ForceDelete: types.BoolNull()}
+	imported.fromIdentity(ctx, identity)
+	if !imported.ForceDelete.Equal(types.BoolValue(true)) {
+		t.Fatalf("import force_delete = %s, want true", imported.ForceDelete)
+	}
+}
