@@ -58,12 +58,14 @@ type MerakiProviderModel struct {
 	RequestsPerSecond             types.Int64  `tfsdk:"requests_per_second"`
 	RetryOnErrorCodes             types.Set    `tfsdk:"retry_on_error_codes"`
 	RestoreOriginalStateOnDestroy types.Bool   `tfsdk:"restore_original_state_on_destroy"`
+	DeviceNotReadyRetryTimeout    types.String `tfsdk:"device_not_ready_retry_timeout"`
 }
 
 // MerakiProviderData describes the data maintained by the provider.
 type MerakiProviderData struct {
 	Client                        *meraki.Client
 	RestoreOriginalStateOnDestroy bool
+	DeviceNotReadyRetryTimeout    time.Duration
 }
 
 // Metadata returns the provider type name.
@@ -109,6 +111,10 @@ func (p *MerakiProvider) Schema(ctx context.Context, req provider.SchemaRequest,
 			},
 			"restore_original_state_on_destroy": schema.BoolAttribute{
 				MarkdownDescription: "**Experimental.** Whether to restore the original state of singleton resources on destroy. If enabled, the provider will capture the initial state of singleton resources during creation and restore it when the resource is destroyed. This feature is experimental and may change in future releases. This can also be set as the MERAKI_RESTORE_ORIGINAL_STATE_ON_DESTROY environment variable. Defaults to `false`.",
+				Optional:            true,
+			},
+			"device_not_ready_retry_timeout": schema.StringAttribute{
+				MarkdownDescription: "How long to retry the create request of a device-scoped resource (`/devices/{serial}/...`, for example `meraki_device` or `meraki_switch_port`) while a device that was just claimed into a network isn't ready: the Dashboard API can return 404, 400 \"Device does not belong to a network\", or redirect (308, or 401 when the redirect is followed) for several minutes. Retries use the same exponential backoff as other retries. A string like `\"10m\"` means ten minutes; `\"0s\"` disables it. This can also be set as the MERAKI_DEVICE_NOT_READY_RETRY_TIMEOUT environment variable. Defaults to `\"10m\"`.",
 				Optional:            true,
 			},
 		},
@@ -281,12 +287,37 @@ func (p *MerakiProvider) Configure(ctx context.Context, req provider.ConfigureRe
 		restoreOriginalStateOnDestroy = config.RestoreOriginalStateOnDestroy.ValueBool()
 	}
 
+	if config.DeviceNotReadyRetryTimeout.IsUnknown() {
+		resp.Diagnostics.AddWarning(
+			"Unable to create client",
+			"Cannot use unknown value as device_not_ready_retry_timeout",
+		)
+		return
+	}
+
+	deviceNotReadyRetryTimeoutStr := config.DeviceNotReadyRetryTimeout.ValueString()
+	if config.DeviceNotReadyRetryTimeout.IsNull() {
+		deviceNotReadyRetryTimeoutStr = os.Getenv("MERAKI_DEVICE_NOT_READY_RETRY_TIMEOUT")
+		if deviceNotReadyRetryTimeoutStr == "" {
+			deviceNotReadyRetryTimeoutStr = "10m"
+		}
+	}
+	deviceNotReadyRetryTimeout, err := time.ParseDuration(deviceNotReadyRetryTimeoutStr)
+	if err != nil {
+		resp.Diagnostics.AddError(
+			"Unable to create client",
+			fmt.Sprintf("Cannot parse the device_not_ready_retry_timeout string: %v", err),
+		)
+		return
+	}
+
 	tflog.Debug(ctx, fmt.Sprint("Creating a new Meraki client",
 		"  base_url=", baseUrl,
 		"  req_timeout=", reqTimeout,
 		"  retries=", retries,
 		"  requests_per_second=", requestsPerSecond,
 		"  retry_on_error_codes=", retryOnErrorCodes,
+		"  device_not_ready_retry_timeout=", deviceNotReadyRetryTimeout,
 	))
 
 	// Create a new Meraki client and set it to the provider client
@@ -307,7 +338,11 @@ func (p *MerakiProvider) Configure(ctx context.Context, req provider.ConfigureRe
 	}
 
 	c.UserAgent = fmt.Sprintf("MerakiTerraform/%s Cisco", p.version)
-	data := MerakiProviderData{Client: &c, RestoreOriginalStateOnDestroy: restoreOriginalStateOnDestroy}
+	data := MerakiProviderData{
+		Client:                        &c,
+		RestoreOriginalStateOnDestroy: restoreOriginalStateOnDestroy,
+		DeviceNotReadyRetryTimeout:    deviceNotReadyRetryTimeout,
+	}
 	resp.DataSourceData = &data
 	resp.ResourceData = &data
 	resp.ActionData = &data
