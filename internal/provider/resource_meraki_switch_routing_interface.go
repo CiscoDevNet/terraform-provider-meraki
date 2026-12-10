@@ -54,6 +54,8 @@ func NewSwitchRoutingInterfaceResource() resource.Resource {
 
 type SwitchRoutingInterfaceResource struct {
 	client *meraki.Client
+	// Retries the create request while the device isn't ready after a claim
+	deviceCreateClient DeviceCreateClient
 }
 
 func (r *SwitchRoutingInterfaceResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -222,6 +224,7 @@ func (r *SwitchRoutingInterfaceResource) Configure(_ context.Context, req resour
 	}
 
 	r.client = req.ProviderData.(*MerakiProviderData).Client
+	r.deviceCreateClient = newDeviceCreateClient(r.client, req.ProviderData.(*MerakiProviderData).DeviceNotReadyRetryTimeout)
 }
 
 // End of section. //template:end model
@@ -242,7 +245,7 @@ func (r *SwitchRoutingInterfaceResource) Create(ctx context.Context, req resourc
 
 	// Create object
 	body := plan.toBody(ctx, SwitchRoutingInterface{})
-	res, err := r.client.Post(plan.getPath(), body)
+	res, err := r.deviceCreateClient.Post(ctx, plan.getPath(), body)
 	if err != nil {
 		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to configure object (POST/PUT), got error: %s, %s", err, res.String()))
 		return

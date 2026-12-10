@@ -51,6 +51,8 @@ func NewCellularGatewayLANResource() resource.Resource {
 type CellularGatewayLANResource struct {
 	client                        *meraki.Client
 	restoreOriginalStateOnDestroy bool
+	// Retries the create request while the device isn't ready after a claim
+	deviceCreateClient DeviceCreateClient
 }
 
 func (r *CellularGatewayLANResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -139,6 +141,7 @@ func (r *CellularGatewayLANResource) Configure(_ context.Context, req resource.C
 
 	r.client = req.ProviderData.(*MerakiProviderData).Client
 	r.restoreOriginalStateOnDestroy = req.ProviderData.(*MerakiProviderData).RestoreOriginalStateOnDestroy
+	r.deviceCreateClient = newDeviceCreateClient(r.client, req.ProviderData.(*MerakiProviderData).DeviceNotReadyRetryTimeout)
 }
 
 // End of section. //template:end model
@@ -159,7 +162,7 @@ func (r *CellularGatewayLANResource) Create(ctx context.Context, req resource.Cr
 	// If the resource is a singleton, we need to read and save the initial state
 	if r.restoreOriginalStateOnDestroy {
 		var initialState CellularGatewayLAN
-		gres, err := r.client.Get(plan.getPath())
+		gres, err := r.deviceCreateClient.Get(ctx, plan.getPath())
 		if err != nil {
 			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to retrieve object (GET), got error: %s, %s", err, gres.String()))
 			return
@@ -169,7 +172,7 @@ func (r *CellularGatewayLANResource) Create(ctx context.Context, req resource.Cr
 
 	// Create object
 	body := plan.toBody(ctx, CellularGatewayLAN{})
-	res, err := r.client.Put(plan.getPath(), body)
+	res, err := r.deviceCreateClient.Put(ctx, plan.getPath(), body)
 	if err != nil {
 		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to configure object (POST/PUT), got error: %s, %s", err, res.String()))
 		return

@@ -74,6 +74,10 @@ type {{camelCase .Name}}Resource struct {
 	{{- if isSingleton .}}
 	restoreOriginalStateOnDestroy bool
 	{{- end}}
+	{{- if isDeviceScoped .}}
+	// Retries the create request while the device isn't ready after a claim
+	deviceCreateClient DeviceCreateClient
+	{{- end}}
 }
 
 func (r *{{camelCase .Name}}Resource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -549,6 +553,9 @@ func (r *{{camelCase .Name}}Resource) Configure(_ context.Context, req resource.
 	{{- if isSingleton .}}
 	r.restoreOriginalStateOnDestroy = req.ProviderData.(*MerakiProviderData).RestoreOriginalStateOnDestroy
 	{{- end}}
+	{{- if isDeviceScoped .}}
+	r.deviceCreateClient = newDeviceCreateClient(r.client, req.ProviderData.(*MerakiProviderData).DeviceNotReadyRetryTimeout)
+	{{- end}}
 }
 
 // End of section. //template:end model
@@ -571,7 +578,11 @@ func (r *{{camelCase .Name}}Resource) Create(ctx context.Context, req resource.C
 	// If the resource is a singleton, we need to read and save the initial state
 	if r.restoreOriginalStateOnDestroy {
 		var initialState {{camelCase .Name}}
+		{{- if isDeviceScoped .}}
+		gres, err := r.deviceCreateClient.Get(ctx, plan.getPath())
+		{{- else}}
 		gres, err := r.client.Get(plan.getPath())
+		{{- end}}
 		if err != nil {
 			resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to retrieve object (GET), got error: %s, %s", err, gres.String()))
 			return
@@ -594,8 +605,12 @@ func (r *{{camelCase .Name}}Resource) Create(ctx context.Context, req resource.C
 	// Create object
 	body := plan.toBody(ctx, {{camelCase .Name}}{})
 
-	{{- if .PutCreate}}
+	{{- if and .PutCreate (isDeviceScoped .)}}
+	res, err := r.deviceCreateClient.Put(ctx, plan.getPath(), body)
+	{{- else if .PutCreate}}
 	res, err := r.client.Put(plan.getPath(), body)
+	{{- else if isDeviceScoped .}}
+	res, err := r.deviceCreateClient.Post(ctx, plan.getPath(), body)
 	{{- else}}
 	res, err := r.client.Post(plan.getPath(), body)
 	{{- end}}
