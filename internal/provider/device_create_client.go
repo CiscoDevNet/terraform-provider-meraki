@@ -21,6 +21,7 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"net/http"
 	"slices"
 	"strings"
 	"time"
@@ -34,14 +35,11 @@ import (
 //   - 404: the device isn't found, for up to about 10 minutes after it was
 //     claimed into an organization on another shard, also after it has
 //     already returned 200;
-//   - 308: the request is redirected to the shard of the organization the
-//     device was previously in;
-//   - 401: the redirect was followed, but Go's HTTP client doesn't send the
-//     Authorization header to another host.
+//   - 308: the request is redirected to another shard.
 //
 // 400 "Device does not belong to a network" also means "not ready yet" (see
 // deviceNotReadyMessage), but other 400 errors don't.
-var deviceNotReadyCodes = []int{404, 308, 401}
+var deviceNotReadyCodes = []int{404, 308}
 
 const deviceNotReadyMessage = "Device does not belong to a network"
 
@@ -51,8 +49,8 @@ const deviceNotReadyMessage = "Device does not belong to a network"
 type DeviceCreateClient struct {
 	// client doesn't retry deviceNotReadyCodes itself, so that there is a
 	// single backoff sequence for them (5xx and 429 are still retried by
-	// the client as usual). It shares the HTTP client, rate limiter and
-	// mutex with the provider's client.
+	// the client as usual), and doesn't follow redirects. It shares the
+	// rate limiter, mutex and HTTP transport with the provider's client.
 	client *meraki.Client
 	// backoff is only used for its Backoff method.
 	backoff *meraki.Client
@@ -67,6 +65,14 @@ func newDeviceCreateClient(client *meraki.Client, timeout time.Duration) DeviceC
 	c.RetryOnErrorCodes = slices.DeleteFunc(slices.Clone(c.RetryOnErrorCodes), func(code int) bool {
 		return slices.Contains(deviceNotReadyCodes, code)
 	})
+	// Go's HTTP client doesn't send the Authorization header when following
+	// a redirect to another host, so a followed redirect to another shard
+	// fails with 401 "Invalid API key". Retry the redirect (308) instead, as
+	// it is not clear whether the request would work as intended when the
+	// redirect is followed.
+	h := *client.HttpClient
+	h.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
+	c.HttpClient = &h
 	b := *client
 	b.MaxRetries = math.MaxInt32 // the timeout determines when to stop instead
 	return DeviceCreateClient{client: &c, backoff: &b, timeout: timeout}

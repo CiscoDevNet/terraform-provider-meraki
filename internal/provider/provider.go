@@ -114,7 +114,7 @@ func (p *MerakiProvider) Schema(ctx context.Context, req provider.SchemaRequest,
 				Optional:            true,
 			},
 			"device_not_ready_retry_timeout": schema.StringAttribute{
-				MarkdownDescription: "How long to retry the create request of a device-scoped resource (`/devices/{serial}/...`, for example `meraki_device` or `meraki_switch_port`) while a device that was just claimed into a network isn't ready: the Dashboard API can return 404, 400 \"Device does not belong to a network\", or redirect (308, or 401 when the redirect is followed) for several minutes. Retries use the same exponential backoff as other retries. A string like `\"10m\"` means ten minutes; `\"0s\"` disables it. This can also be set as the MERAKI_DEVICE_NOT_READY_RETRY_TIMEOUT environment variable. Defaults to `\"10m\"`.",
+				MarkdownDescription: "How long to retry the create request of a device-scoped resource (`/devices/{serial}/...`, for example `meraki_device` or `meraki_switch_port`) while a device that was just claimed into a network isn't ready: the Dashboard API can return 404, 400 \"Device does not belong to a network\", or redirect to another shard (308, which is not followed for these requests) for several minutes. Retries use the same exponential backoff as other retries. A string like `\"10m\"` means ten minutes; `\"0s\"` disables it. This can also be set as the MERAKI_DEVICE_NOT_READY_RETRY_TIMEOUT environment variable. Defaults to `\"10m\"`.",
 				Optional:            true,
 			},
 		},
