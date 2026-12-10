@@ -219,6 +219,7 @@ resource "meraki_appliance_vlan" "test" {
   name            = "My VLAN"
   subnet          = "192.168.1.0/24"
   group_policy_id = meraki_network_group_policy.test.id
+  vrf_id          = meraki_routing_vrf.test.id
 }
 `
 
@@ -229,6 +230,7 @@ resource "meraki_appliance_vlan" "test" {
   vlan_id      = "1234"
   name         = "My VLAN"
   subnet       = "192.168.1.0/24"
+  vrf_id       = meraki_routing_vrf.test.id
 }
 `
 
