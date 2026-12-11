@@ -30,6 +30,7 @@ import (
 	"github.com/CiscoDevNet/terraform-provider-meraki/internal/provider/helpers"
 	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
+	"github.com/netascode/go-meraki"
 )
 
 // End of section. //template:end imports
