@@ -98,6 +98,9 @@ Required:
 Required:
 
 - `ip` (String) The IP address to assign to the client
+
+Optional:
+
 - `name` (String) The name of the client
 
 
