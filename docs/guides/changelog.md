@@ -7,6 +7,10 @@ description: |-
 
 # Changelog
 
+## Unreleased
+
+- Add `provider_meta` support (`module_name`) so a Terraform module can identify itself; the provider appends it to the HTTP User-Agent (e.g. `MerakiTerraform/<version> NAC/<module version> Cisco`)
+
 ## 1.17.0
 
 - Add `copy_from_network_id` attribute to `meraki_network` resource, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/325)
