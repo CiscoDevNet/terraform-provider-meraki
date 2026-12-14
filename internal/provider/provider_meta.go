@@ -31,7 +31,10 @@ import (
 	"github.com/netascode/go-meraki"
 )
 
-var uaOnce sync.Once
+// uaApplied records the clients whose User-Agent has already been extended, so
+// that each client is updated exactly once. It is keyed per client rather than
+// per process so that a second configured client is not skipped.
+var uaApplied sync.Map
 
 type merakiProviderMeta struct {
 	ModuleName types.String `tfsdk:"module_name"`
@@ -54,20 +57,23 @@ func applyProviderMeta(client *meraki.Client, ctx context.Context, meta tfsdk.Co
 		return
 	}
 
-	uaOnce.Do(func() {
-		if client == nil {
-			return
-		}
-		ua := client.UserAgent
-		if ua == "" {
-			client.UserAgent = module
-			return
-		}
-		const vendor = " Cisco"
-		if strings.HasSuffix(ua, vendor) {
-			client.UserAgent = ua[:len(ua)-len(vendor)] + " " + module + vendor
-		} else {
-			client.UserAgent = ua + " " + module
-		}
-	})
+	// A nil client must not consume the once-per-client marker.
+	if client == nil {
+		return
+	}
+	if _, applied := uaApplied.LoadOrStore(client, struct{}{}); applied {
+		return
+	}
+
+	ua := client.UserAgent
+	if ua == "" {
+		client.UserAgent = module
+		return
+	}
+	const vendor = " Cisco"
+	if strings.HasSuffix(ua, vendor) {
+		client.UserAgent = ua[:len(ua)-len(vendor)] + " " + module + vendor
+	} else {
+		client.UserAgent = ua + " " + module
+	}
 }
