@@ -176,6 +176,7 @@ func (r *ApplianceRFProfileResource) Configure(_ context.Context, req resource.C
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceRFProfileResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceRFProfile
 	var identity ApplianceRFProfileIdentity
 
@@ -213,6 +214,7 @@ func (r *ApplianceRFProfileResource) Create(ctx context.Context, req resource.Cr
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceRFProfileResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceRFProfile
 	var identity ApplianceRFProfileIdentity
 
@@ -272,6 +274,7 @@ func (r *ApplianceRFProfileResource) Read(ctx context.Context, req resource.Read
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceRFProfileResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceRFProfile
 	var identity ApplianceRFProfileIdentity
 
@@ -310,6 +313,7 @@ func (r *ApplianceRFProfileResource) Update(ctx context.Context, req resource.Up
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceRFProfileResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceRFProfile
 
 	// Read state

@@ -149,6 +149,7 @@ func (r *ApplianceTrafficShapingCustomPerformanceClassesResource) Configure(_ co
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceTrafficShapingCustomPerformanceClassesResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ResourceApplianceTrafficShapingCustomPerformanceClasses
 	var identity ResourceApplianceTrafficShapingCustomPerformanceClassesIdentity
 
@@ -199,6 +200,7 @@ func (r *ApplianceTrafficShapingCustomPerformanceClassesResource) Create(ctx con
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceTrafficShapingCustomPerformanceClassesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceApplianceTrafficShapingCustomPerformanceClasses
 	var identity ResourceApplianceTrafficShapingCustomPerformanceClassesIdentity
 
@@ -262,6 +264,7 @@ func (r *ApplianceTrafficShapingCustomPerformanceClassesResource) Read(ctx conte
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceTrafficShapingCustomPerformanceClassesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ResourceApplianceTrafficShapingCustomPerformanceClasses
 
 	// Read plan
@@ -363,6 +366,7 @@ func (r *ApplianceTrafficShapingCustomPerformanceClassesResource) Update(ctx con
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceTrafficShapingCustomPerformanceClassesResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceApplianceTrafficShapingCustomPerformanceClasses
 
 	// Read state

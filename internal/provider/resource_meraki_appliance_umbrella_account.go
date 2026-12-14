@@ -168,6 +168,7 @@ func (r *ApplianceUmbrellaAccountResource) Configure(_ context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceUmbrellaAccountResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceUmbrellaAccount
 	var identity ApplianceUmbrellaAccountIdentity
 
@@ -213,6 +214,7 @@ func (r *ApplianceUmbrellaAccountResource) Create(ctx context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceUmbrellaAccountResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceUmbrellaAccount
 	var identity ApplianceUmbrellaAccountIdentity
 
@@ -255,6 +257,7 @@ func umbrellaAccountNotFound(err error) bool {
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceUmbrellaAccountResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceUmbrellaAccount
 	var identity ApplianceUmbrellaAccountIdentity
 
@@ -286,6 +289,7 @@ func (r *ApplianceUmbrellaAccountResource) Update(ctx context.Context, req resou
 // Delete disconnects the Umbrella account. The API has no DELETE for the connection, so this
 // is a POST to the sibling `disconnect` endpoint.
 func (r *ApplianceUmbrellaAccountResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceUmbrellaAccount
 
 	// Read state

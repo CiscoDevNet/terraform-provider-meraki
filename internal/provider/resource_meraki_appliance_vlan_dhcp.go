@@ -220,6 +220,7 @@ func (r *ApplianceVLANDHCPResource) Configure(_ context.Context, req resource.Co
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceVLANDHCPResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceVLANDHCP
 	var identity ApplianceVLANDHCPIdentity
 
@@ -267,6 +268,7 @@ func (r *ApplianceVLANDHCPResource) Create(ctx context.Context, req resource.Cre
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceVLANDHCPResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceVLANDHCP
 	var identity ApplianceVLANDHCPIdentity
 
@@ -326,6 +328,7 @@ func (r *ApplianceVLANDHCPResource) Read(ctx context.Context, req resource.ReadR
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceVLANDHCPResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceVLANDHCP
 	var identity ApplianceVLANDHCPIdentity
 
@@ -362,6 +365,7 @@ func (r *ApplianceVLANDHCPResource) Update(ctx context.Context, req resource.Upd
 // End of section. //template:end update
 
 func (r *ApplianceVLANDHCPResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceVLANDHCP
 
 	// Read state

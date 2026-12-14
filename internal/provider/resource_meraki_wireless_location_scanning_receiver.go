@@ -151,6 +151,7 @@ func (r *WirelessLocationScanningReceiverResource) Configure(_ context.Context, 
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *WirelessLocationScanningReceiverResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan WirelessLocationScanningReceiver
 	var identity WirelessLocationScanningReceiverIdentity
 
@@ -196,6 +197,7 @@ func (r *WirelessLocationScanningReceiverResource) Create(ctx context.Context, r
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *WirelessLocationScanningReceiverResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessLocationScanningReceiver
 	var identity WirelessLocationScanningReceiverIdentity
 
@@ -267,6 +269,7 @@ func (r *WirelessLocationScanningReceiverResource) Read(ctx context.Context, req
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *WirelessLocationScanningReceiverResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state WirelessLocationScanningReceiver
 	var identity WirelessLocationScanningReceiverIdentity
 
@@ -313,6 +316,7 @@ func (r *WirelessLocationScanningReceiverResource) Update(ctx context.Context, r
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *WirelessLocationScanningReceiverResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessLocationScanningReceiver
 
 	// Read state

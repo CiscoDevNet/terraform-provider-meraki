@@ -164,6 +164,7 @@ func (r *WirelessSSIDL3FirewallRulesResource) Configure(_ context.Context, req r
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *WirelessSSIDL3FirewallRulesResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan WirelessSSIDL3FirewallRules
 	var identity WirelessSSIDL3FirewallRulesIdentity
 
@@ -211,6 +212,7 @@ func (r *WirelessSSIDL3FirewallRulesResource) Create(ctx context.Context, req re
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *WirelessSSIDL3FirewallRulesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessSSIDL3FirewallRules
 	var identity WirelessSSIDL3FirewallRulesIdentity
 
@@ -270,6 +272,7 @@ func (r *WirelessSSIDL3FirewallRulesResource) Read(ctx context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *WirelessSSIDL3FirewallRulesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state WirelessSSIDL3FirewallRules
 	var identity WirelessSSIDL3FirewallRulesIdentity
 
@@ -308,6 +311,7 @@ func (r *WirelessSSIDL3FirewallRulesResource) Update(ctx context.Context, req re
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *WirelessSSIDL3FirewallRulesResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessSSIDL3FirewallRules
 
 	// Read state

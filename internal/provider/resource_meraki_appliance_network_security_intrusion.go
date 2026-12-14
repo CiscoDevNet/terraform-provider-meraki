@@ -137,6 +137,7 @@ func (r *ApplianceNetworkSecurityIntrusionResource) Configure(_ context.Context,
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceNetworkSecurityIntrusionResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceNetworkSecurityIntrusion
 	var identity ApplianceNetworkSecurityIntrusionIdentity
 
@@ -184,6 +185,7 @@ func (r *ApplianceNetworkSecurityIntrusionResource) Create(ctx context.Context, 
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceNetworkSecurityIntrusionResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceNetworkSecurityIntrusion
 	var identity ApplianceNetworkSecurityIntrusionIdentity
 
@@ -243,6 +245,7 @@ func (r *ApplianceNetworkSecurityIntrusionResource) Read(ctx context.Context, re
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceNetworkSecurityIntrusionResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceNetworkSecurityIntrusion
 	var identity ApplianceNetworkSecurityIntrusionIdentity
 
@@ -281,6 +284,7 @@ func (r *ApplianceNetworkSecurityIntrusionResource) Update(ctx context.Context, 
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceNetworkSecurityIntrusionResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceNetworkSecurityIntrusion
 
 	// Read state

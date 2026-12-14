@@ -114,6 +114,7 @@ func (r *CellularGatewayUplinkResource) Configure(_ context.Context, req resourc
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *CellularGatewayUplinkResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan CellularGatewayUplink
 	var identity CellularGatewayUplinkIdentity
 
@@ -161,6 +162,7 @@ func (r *CellularGatewayUplinkResource) Create(ctx context.Context, req resource
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *CellularGatewayUplinkResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state CellularGatewayUplink
 	var identity CellularGatewayUplinkIdentity
 
@@ -220,6 +222,7 @@ func (r *CellularGatewayUplinkResource) Read(ctx context.Context, req resource.R
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *CellularGatewayUplinkResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state CellularGatewayUplink
 	var identity CellularGatewayUplinkIdentity
 
@@ -258,6 +261,7 @@ func (r *CellularGatewayUplinkResource) Update(ctx context.Context, req resource
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *CellularGatewayUplinkResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state CellularGatewayUplink
 
 	// Read state

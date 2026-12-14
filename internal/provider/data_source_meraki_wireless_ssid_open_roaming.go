@@ -93,6 +93,7 @@ func (d *WirelessSSIDOpenRoamingDataSource) Configure(_ context.Context, req dat
 // End of section. //template:end model
 
 func (d *WirelessSSIDOpenRoamingDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceWirelessSSIDOpenRoaming
 
 	// Read config

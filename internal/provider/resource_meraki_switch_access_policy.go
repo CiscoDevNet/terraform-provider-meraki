@@ -332,6 +332,7 @@ func (r *SwitchAccessPolicyResource) Configure(_ context.Context, req resource.C
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SwitchAccessPolicyResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan SwitchAccessPolicy
 	var identity SwitchAccessPolicyIdentity
 
@@ -377,6 +378,7 @@ func (r *SwitchAccessPolicyResource) Create(ctx context.Context, req resource.Cr
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *SwitchAccessPolicyResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchAccessPolicy
 	var identity SwitchAccessPolicyIdentity
 
@@ -436,6 +438,7 @@ func (r *SwitchAccessPolicyResource) Read(ctx context.Context, req resource.Read
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SwitchAccessPolicyResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state SwitchAccessPolicy
 	var identity SwitchAccessPolicyIdentity
 
@@ -482,6 +485,7 @@ func (r *SwitchAccessPolicyResource) Update(ctx context.Context, req resource.Up
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SwitchAccessPolicyResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchAccessPolicy
 
 	// Read state

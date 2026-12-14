@@ -260,6 +260,7 @@ func (r *SwitchStackRoutingInterfacesResource) Configure(_ context.Context, req 
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SwitchStackRoutingInterfacesResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ResourceSwitchStackRoutingInterfaces
 	var identity ResourceSwitchStackRoutingInterfacesIdentity
 
@@ -310,6 +311,7 @@ func (r *SwitchStackRoutingInterfacesResource) Create(ctx context.Context, req r
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *SwitchStackRoutingInterfacesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceSwitchStackRoutingInterfaces
 	var identity ResourceSwitchStackRoutingInterfacesIdentity
 
@@ -373,6 +375,7 @@ func (r *SwitchStackRoutingInterfacesResource) Read(ctx context.Context, req res
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SwitchStackRoutingInterfacesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ResourceSwitchStackRoutingInterfaces
 
 	// Read plan
@@ -474,6 +477,7 @@ func (r *SwitchStackRoutingInterfacesResource) Update(ctx context.Context, req r
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SwitchStackRoutingInterfacesResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceSwitchStackRoutingInterfaces
 
 	// Read state

@@ -126,6 +126,7 @@ func (r *NetworkVLANProfileAssignmentResource) Configure(_ context.Context, req 
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *NetworkVLANProfileAssignmentResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan NetworkVLANProfileAssignment
 	var identity NetworkVLANProfileAssignmentIdentity
 
@@ -161,6 +162,7 @@ func (r *NetworkVLANProfileAssignmentResource) Create(ctx context.Context, req r
 // End of section. //template:end create
 
 func (r *NetworkVLANProfileAssignmentResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state NetworkVLANProfileAssignment
 	var identity NetworkVLANProfileAssignmentIdentity
 
@@ -207,6 +209,7 @@ func (r *NetworkVLANProfileAssignmentResource) Read(ctx context.Context, req res
 }
 
 func (r *NetworkVLANProfileAssignmentResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state NetworkVLANProfileAssignment
 
 	// Read plan
@@ -260,6 +263,7 @@ func (r *NetworkVLANProfileAssignmentResource) Update(ctx context.Context, req r
 }
 
 func (r *NetworkVLANProfileAssignmentResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state NetworkVLANProfileAssignment
 
 	// Read state

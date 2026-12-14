@@ -85,6 +85,7 @@ func (d *WirelessEthernetPortProfileDefaultDataSource) Configure(_ context.Conte
 // End of section. //template:end model
 
 func (d *WirelessEthernetPortProfileDefaultDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceWirelessEthernetPortProfileDefault
 
 	// Read config

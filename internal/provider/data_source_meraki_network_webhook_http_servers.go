@@ -111,6 +111,7 @@ func (d *NetworkWebhookHTTPServersDataSource) Configure(_ context.Context, req d
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (d *NetworkWebhookHTTPServersDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceNetworkWebhookHTTPServers
 
 	// Read config

@@ -139,6 +139,7 @@ func (r *WirelessBillingResource) Configure(_ context.Context, req resource.Conf
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *WirelessBillingResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan WirelessBilling
 	var identity WirelessBillingIdentity
 
@@ -186,6 +187,7 @@ func (r *WirelessBillingResource) Create(ctx context.Context, req resource.Creat
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *WirelessBillingResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessBilling
 	var identity WirelessBillingIdentity
 
@@ -245,6 +247,7 @@ func (r *WirelessBillingResource) Read(ctx context.Context, req resource.ReadReq
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *WirelessBillingResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state WirelessBilling
 	var identity WirelessBillingIdentity
 
@@ -283,6 +286,7 @@ func (r *WirelessBillingResource) Update(ctx context.Context, req resource.Updat
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *WirelessBillingResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessBilling
 
 	// Read state

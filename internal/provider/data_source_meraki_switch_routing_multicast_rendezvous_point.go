@@ -95,6 +95,7 @@ func (d *SwitchRoutingMulticastRendezvousPointDataSource) Configure(_ context.Co
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (d *SwitchRoutingMulticastRendezvousPointDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceSwitchRoutingMulticastRendezvousPoint
 
 	// Read config

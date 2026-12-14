@@ -547,6 +547,7 @@ func (r *{{camelCase .Name}}Resource) Configure(_ context.Context, req resource.
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *{{camelCase .Name}}Resource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan {{camelCase .Name}}
 	var identity {{camelCase .Name}}Identity
 
@@ -625,6 +626,7 @@ func (r *{{camelCase .Name}}Resource) Create(ctx context.Context, req resource.C
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *{{camelCase .Name}}Resource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state {{camelCase .Name}}
 	var identity {{camelCase .Name}}Identity
 
@@ -706,6 +708,7 @@ func (r *{{camelCase .Name}}Resource) Read(ctx context.Context, req resource.Rea
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *{{camelCase .Name}}Resource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state {{camelCase .Name}}
 	var identity {{camelCase .Name}}Identity
 
@@ -761,6 +764,7 @@ func (r *{{camelCase .Name}}Resource) Update(ctx context.Context, req resource.U
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *{{camelCase .Name}}Resource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state {{camelCase .Name}}
 
 	// Read state

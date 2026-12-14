@@ -123,6 +123,7 @@ func (r *OrganizationIntegrationsXDRNetworksResource) Configure(_ context.Contex
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *OrganizationIntegrationsXDRNetworksResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan OrganizationIntegrationsXDRNetworks
 	var identity OrganizationIntegrationsXDRNetworksIdentity
 
@@ -158,6 +159,7 @@ func (r *OrganizationIntegrationsXDRNetworksResource) Create(ctx context.Context
 // End of section. //template:end create
 
 func (r *OrganizationIntegrationsXDRNetworksResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state OrganizationIntegrationsXDRNetworks
 	var identity OrganizationIntegrationsXDRNetworksIdentity
 
@@ -242,6 +244,7 @@ func (r *OrganizationIntegrationsXDRNetworksResource) Read(ctx context.Context, 
 }
 
 func (r *OrganizationIntegrationsXDRNetworksResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state OrganizationIntegrationsXDRNetworks
 
 	// Read plan
@@ -319,6 +322,7 @@ func (r *OrganizationIntegrationsXDRNetworksResource) Update(ctx context.Context
 }
 
 func (r *OrganizationIntegrationsXDRNetworksResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state OrganizationIntegrationsXDRNetworks
 
 	// Read state

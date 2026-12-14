@@ -119,6 +119,7 @@ func (r *OrganizationResource) Configure(_ context.Context, req resource.Configu
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *OrganizationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan Organization
 	var identity OrganizationIdentity
 
@@ -156,6 +157,7 @@ func (r *OrganizationResource) Create(ctx context.Context, req resource.CreateRe
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *OrganizationResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state Organization
 	var identity OrganizationIdentity
 
@@ -215,6 +217,7 @@ func (r *OrganizationResource) Read(ctx context.Context, req resource.ReadReques
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *OrganizationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state Organization
 	var identity OrganizationIdentity
 
@@ -253,6 +256,7 @@ func (r *OrganizationResource) Update(ctx context.Context, req resource.UpdateRe
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *OrganizationResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state Organization
 
 	// Read state

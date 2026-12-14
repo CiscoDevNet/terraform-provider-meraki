@@ -298,6 +298,7 @@ func (r *ApplianceTrafficShapingUplinkSelectionResource) Configure(_ context.Con
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceTrafficShapingUplinkSelectionResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceTrafficShapingUplinkSelection
 	var identity ApplianceTrafficShapingUplinkSelectionIdentity
 
@@ -345,6 +346,7 @@ func (r *ApplianceTrafficShapingUplinkSelectionResource) Create(ctx context.Cont
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceTrafficShapingUplinkSelectionResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceTrafficShapingUplinkSelection
 	var identity ApplianceTrafficShapingUplinkSelectionIdentity
 
@@ -404,6 +406,7 @@ func (r *ApplianceTrafficShapingUplinkSelectionResource) Read(ctx context.Contex
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceTrafficShapingUplinkSelectionResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceTrafficShapingUplinkSelection
 	var identity ApplianceTrafficShapingUplinkSelectionIdentity
 
@@ -440,6 +443,7 @@ func (r *ApplianceTrafficShapingUplinkSelectionResource) Update(ctx context.Cont
 // End of section. //template:end update
 
 func (r *ApplianceTrafficShapingUplinkSelectionResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceTrafficShapingUplinkSelection
 
 	// Read state

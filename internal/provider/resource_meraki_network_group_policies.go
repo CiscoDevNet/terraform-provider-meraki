@@ -444,6 +444,7 @@ func (r *NetworkGroupPoliciesResource) Configure(_ context.Context, req resource
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *NetworkGroupPoliciesResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ResourceNetworkGroupPolicies
 	var identity ResourceNetworkGroupPoliciesIdentity
 
@@ -492,6 +493,7 @@ func (r *NetworkGroupPoliciesResource) Create(ctx context.Context, req resource.
 // End of section. //template:end create
 
 func (r *NetworkGroupPoliciesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceNetworkGroupPolicies
 	var identity ResourceNetworkGroupPoliciesIdentity
 
@@ -559,6 +561,7 @@ func (r *NetworkGroupPoliciesResource) Read(ctx context.Context, req resource.Re
 }
 
 func (r *NetworkGroupPoliciesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ResourceNetworkGroupPolicies
 
 	// Read plan
@@ -656,6 +659,7 @@ func (r *NetworkGroupPoliciesResource) Update(ctx context.Context, req resource.
 }
 
 func (r *NetworkGroupPoliciesResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceNetworkGroupPolicies
 
 	// Read state

@@ -577,6 +577,7 @@ func (r *WirelessRFProfilesResource) Configure(_ context.Context, req resource.C
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *WirelessRFProfilesResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ResourceWirelessRFProfiles
 	var identity ResourceWirelessRFProfilesIdentity
 
@@ -627,6 +628,7 @@ func (r *WirelessRFProfilesResource) Create(ctx context.Context, req resource.Cr
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *WirelessRFProfilesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceWirelessRFProfiles
 	var identity ResourceWirelessRFProfilesIdentity
 
@@ -690,6 +692,7 @@ func (r *WirelessRFProfilesResource) Read(ctx context.Context, req resource.Read
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *WirelessRFProfilesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ResourceWirelessRFProfiles
 
 	// Read plan
@@ -791,6 +794,7 @@ func (r *WirelessRFProfilesResource) Update(ctx context.Context, req resource.Up
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *WirelessRFProfilesResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceWirelessRFProfiles
 
 	// Read state

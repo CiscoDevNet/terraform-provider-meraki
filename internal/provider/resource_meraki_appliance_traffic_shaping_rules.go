@@ -159,6 +159,7 @@ func (r *ApplianceTrafficShapingRulesResource) Configure(_ context.Context, req 
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceTrafficShapingRulesResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceTrafficShapingRules
 	var identity ApplianceTrafficShapingRulesIdentity
 
@@ -206,6 +207,7 @@ func (r *ApplianceTrafficShapingRulesResource) Create(ctx context.Context, req r
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceTrafficShapingRulesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceTrafficShapingRules
 	var identity ApplianceTrafficShapingRulesIdentity
 
@@ -265,6 +267,7 @@ func (r *ApplianceTrafficShapingRulesResource) Read(ctx context.Context, req res
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceTrafficShapingRulesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceTrafficShapingRules
 	var identity ApplianceTrafficShapingRulesIdentity
 
@@ -303,6 +306,7 @@ func (r *ApplianceTrafficShapingRulesResource) Update(ctx context.Context, req r
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceTrafficShapingRulesResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceTrafficShapingRules
 
 	// Read state

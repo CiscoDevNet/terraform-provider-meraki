@@ -165,6 +165,7 @@ func (d *SwitchOrganizationPortsProfilesAutomationDataSource) Configure(_ contex
 // End of section. //template:end model
 
 func (d *SwitchOrganizationPortsProfilesAutomationDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceSwitchOrganizationPortsProfilesAutomation
 
 	// Read config

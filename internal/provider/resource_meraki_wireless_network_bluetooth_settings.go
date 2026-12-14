@@ -135,6 +135,7 @@ func (r *WirelessNetworkBluetoothSettingsResource) Configure(_ context.Context, 
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *WirelessNetworkBluetoothSettingsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan WirelessNetworkBluetoothSettings
 	var identity WirelessNetworkBluetoothSettingsIdentity
 
@@ -182,6 +183,7 @@ func (r *WirelessNetworkBluetoothSettingsResource) Create(ctx context.Context, r
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *WirelessNetworkBluetoothSettingsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessNetworkBluetoothSettings
 	var identity WirelessNetworkBluetoothSettingsIdentity
 
@@ -241,6 +243,7 @@ func (r *WirelessNetworkBluetoothSettingsResource) Read(ctx context.Context, req
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *WirelessNetworkBluetoothSettingsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state WirelessNetworkBluetoothSettings
 	var identity WirelessNetworkBluetoothSettingsIdentity
 
@@ -279,6 +282,7 @@ func (r *WirelessNetworkBluetoothSettingsResource) Update(ctx context.Context, r
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *WirelessNetworkBluetoothSettingsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessNetworkBluetoothSettings
 
 	// Read state

@@ -121,6 +121,7 @@ func (r *SensorMQTTBrokerResource) Configure(_ context.Context, req resource.Con
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SensorMQTTBrokerResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan SensorMQTTBroker
 	var identity SensorMQTTBrokerIdentity
 
@@ -168,6 +169,7 @@ func (r *SensorMQTTBrokerResource) Create(ctx context.Context, req resource.Crea
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *SensorMQTTBrokerResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SensorMQTTBroker
 	var identity SensorMQTTBrokerIdentity
 
@@ -227,6 +229,7 @@ func (r *SensorMQTTBrokerResource) Read(ctx context.Context, req resource.ReadRe
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SensorMQTTBrokerResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state SensorMQTTBroker
 	var identity SensorMQTTBrokerIdentity
 
@@ -265,6 +268,7 @@ func (r *SensorMQTTBrokerResource) Update(ctx context.Context, req resource.Upda
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SensorMQTTBrokerResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SensorMQTTBroker
 
 	// Read state

@@ -126,6 +126,7 @@ func (r *ApplianceTrafficShapingCustomPerformanceClassResource) Configure(_ cont
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceTrafficShapingCustomPerformanceClassResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceTrafficShapingCustomPerformanceClass
 	var identity ApplianceTrafficShapingCustomPerformanceClassIdentity
 
@@ -163,6 +164,7 @@ func (r *ApplianceTrafficShapingCustomPerformanceClassResource) Create(ctx conte
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceTrafficShapingCustomPerformanceClassResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceTrafficShapingCustomPerformanceClass
 	var identity ApplianceTrafficShapingCustomPerformanceClassIdentity
 
@@ -222,6 +224,7 @@ func (r *ApplianceTrafficShapingCustomPerformanceClassResource) Read(ctx context
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceTrafficShapingCustomPerformanceClassResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceTrafficShapingCustomPerformanceClass
 	var identity ApplianceTrafficShapingCustomPerformanceClassIdentity
 
@@ -260,6 +263,7 @@ func (r *ApplianceTrafficShapingCustomPerformanceClassResource) Update(ctx conte
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceTrafficShapingCustomPerformanceClassResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceTrafficShapingCustomPerformanceClass
 
 	// Read state

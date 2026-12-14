@@ -135,6 +135,7 @@ func (r *ApplianceFirewalledServiceResource) Configure(_ context.Context, req re
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceFirewalledServiceResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceFirewalledService
 	var identity ApplianceFirewalledServiceIdentity
 
@@ -182,6 +183,7 @@ func (r *ApplianceFirewalledServiceResource) Create(ctx context.Context, req res
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceFirewalledServiceResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceFirewalledService
 	var identity ApplianceFirewalledServiceIdentity
 
@@ -241,6 +243,7 @@ func (r *ApplianceFirewalledServiceResource) Read(ctx context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceFirewalledServiceResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceFirewalledService
 	var identity ApplianceFirewalledServiceIdentity
 
@@ -279,6 +282,7 @@ func (r *ApplianceFirewalledServiceResource) Update(ctx context.Context, req res
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceFirewalledServiceResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceFirewalledService
 
 	// Read state

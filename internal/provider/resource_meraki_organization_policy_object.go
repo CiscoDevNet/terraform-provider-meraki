@@ -143,6 +143,7 @@ func (r *OrganizationPolicyObjectResource) Configure(_ context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *OrganizationPolicyObjectResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan OrganizationPolicyObject
 	var identity OrganizationPolicyObjectIdentity
 
@@ -180,6 +181,7 @@ func (r *OrganizationPolicyObjectResource) Create(ctx context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *OrganizationPolicyObjectResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state OrganizationPolicyObject
 	var identity OrganizationPolicyObjectIdentity
 
@@ -239,6 +241,7 @@ func (r *OrganizationPolicyObjectResource) Read(ctx context.Context, req resourc
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *OrganizationPolicyObjectResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state OrganizationPolicyObject
 	var identity OrganizationPolicyObjectIdentity
 
@@ -277,6 +280,7 @@ func (r *OrganizationPolicyObjectResource) Update(ctx context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *OrganizationPolicyObjectResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state OrganizationPolicyObject
 
 	// Read state

@@ -126,6 +126,7 @@ func (r *ApplianceConnectivityMonitoringDestinationsResource) Configure(_ contex
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceConnectivityMonitoringDestinationsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceConnectivityMonitoringDestinations
 	var identity ApplianceConnectivityMonitoringDestinationsIdentity
 
@@ -173,6 +174,7 @@ func (r *ApplianceConnectivityMonitoringDestinationsResource) Create(ctx context
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceConnectivityMonitoringDestinationsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceConnectivityMonitoringDestinations
 	var identity ApplianceConnectivityMonitoringDestinationsIdentity
 
@@ -232,6 +234,7 @@ func (r *ApplianceConnectivityMonitoringDestinationsResource) Read(ctx context.C
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceConnectivityMonitoringDestinationsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceConnectivityMonitoringDestinations
 	var identity ApplianceConnectivityMonitoringDestinationsIdentity
 
@@ -270,6 +273,7 @@ func (r *ApplianceConnectivityMonitoringDestinationsResource) Update(ctx context
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceConnectivityMonitoringDestinationsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceConnectivityMonitoringDestinations
 
 	// Read state

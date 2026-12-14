@@ -174,6 +174,7 @@ func (r *CameraRoleResource) Configure(_ context.Context, req resource.Configure
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *CameraRoleResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan CameraRole
 	var identity CameraRoleIdentity
 
@@ -211,6 +212,7 @@ func (r *CameraRoleResource) Create(ctx context.Context, req resource.CreateRequ
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *CameraRoleResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state CameraRole
 	var identity CameraRoleIdentity
 
@@ -270,6 +272,7 @@ func (r *CameraRoleResource) Read(ctx context.Context, req resource.ReadRequest,
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *CameraRoleResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state CameraRole
 	var identity CameraRoleIdentity
 
@@ -308,6 +311,7 @@ func (r *CameraRoleResource) Update(ctx context.Context, req resource.UpdateRequ
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *CameraRoleResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state CameraRole
 
 	// Read state

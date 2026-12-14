@@ -128,6 +128,7 @@ func (r *SMAdminRoleResource) Configure(_ context.Context, req resource.Configur
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SMAdminRoleResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan SMAdminRole
 	var identity SMAdminRoleIdentity
 
@@ -165,6 +166,7 @@ func (r *SMAdminRoleResource) Create(ctx context.Context, req resource.CreateReq
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *SMAdminRoleResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SMAdminRole
 	var identity SMAdminRoleIdentity
 
@@ -224,6 +226,7 @@ func (r *SMAdminRoleResource) Read(ctx context.Context, req resource.ReadRequest
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SMAdminRoleResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state SMAdminRole
 	var identity SMAdminRoleIdentity
 
@@ -262,6 +265,7 @@ func (r *SMAdminRoleResource) Update(ctx context.Context, req resource.UpdateReq
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SMAdminRoleResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SMAdminRole
 
 	// Read state

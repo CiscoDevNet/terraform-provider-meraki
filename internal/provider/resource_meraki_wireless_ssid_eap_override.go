@@ -141,6 +141,7 @@ func (r *WirelessSSIDEAPOverrideResource) Configure(_ context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *WirelessSSIDEAPOverrideResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan WirelessSSIDEAPOverride
 	var identity WirelessSSIDEAPOverrideIdentity
 
@@ -188,6 +189,7 @@ func (r *WirelessSSIDEAPOverrideResource) Create(ctx context.Context, req resour
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *WirelessSSIDEAPOverrideResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessSSIDEAPOverride
 	var identity WirelessSSIDEAPOverrideIdentity
 
@@ -247,6 +249,7 @@ func (r *WirelessSSIDEAPOverrideResource) Read(ctx context.Context, req resource
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *WirelessSSIDEAPOverrideResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state WirelessSSIDEAPOverride
 	var identity WirelessSSIDEAPOverrideIdentity
 
@@ -285,6 +288,7 @@ func (r *WirelessSSIDEAPOverrideResource) Update(ctx context.Context, req resour
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *WirelessSSIDEAPOverrideResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessSSIDEAPOverride
 
 	// Read state

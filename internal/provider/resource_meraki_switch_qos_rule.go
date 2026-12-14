@@ -143,6 +143,7 @@ func (r *SwitchQoSRuleResource) Configure(_ context.Context, req resource.Config
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SwitchQoSRuleResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan SwitchQoSRule
 	var identity SwitchQoSRuleIdentity
 
@@ -180,6 +181,7 @@ func (r *SwitchQoSRuleResource) Create(ctx context.Context, req resource.CreateR
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *SwitchQoSRuleResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchQoSRule
 	var identity SwitchQoSRuleIdentity
 
@@ -239,6 +241,7 @@ func (r *SwitchQoSRuleResource) Read(ctx context.Context, req resource.ReadReque
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SwitchQoSRuleResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state SwitchQoSRule
 	var identity SwitchQoSRuleIdentity
 
@@ -277,6 +280,7 @@ func (r *SwitchQoSRuleResource) Update(ctx context.Context, req resource.UpdateR
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SwitchQoSRuleResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchQoSRule
 
 	// Read state

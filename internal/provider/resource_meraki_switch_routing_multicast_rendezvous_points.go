@@ -145,6 +145,7 @@ func (r *SwitchRoutingMulticastRendezvousPointsResource) Configure(_ context.Con
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SwitchRoutingMulticastRendezvousPointsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ResourceSwitchRoutingMulticastRendezvousPoints
 	var identity ResourceSwitchRoutingMulticastRendezvousPointsIdentity
 
@@ -195,6 +196,7 @@ func (r *SwitchRoutingMulticastRendezvousPointsResource) Create(ctx context.Cont
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *SwitchRoutingMulticastRendezvousPointsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceSwitchRoutingMulticastRendezvousPoints
 	var identity ResourceSwitchRoutingMulticastRendezvousPointsIdentity
 
@@ -258,6 +260,7 @@ func (r *SwitchRoutingMulticastRendezvousPointsResource) Read(ctx context.Contex
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SwitchRoutingMulticastRendezvousPointsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ResourceSwitchRoutingMulticastRendezvousPoints
 
 	// Read plan
@@ -365,6 +368,7 @@ func (r *SwitchRoutingMulticastRendezvousPointsResource) Update(ctx context.Cont
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SwitchRoutingMulticastRendezvousPointsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceSwitchRoutingMulticastRendezvousPoints
 
 	// Read state

@@ -227,6 +227,7 @@ func (r *ApplianceSSIDResource) Configure(_ context.Context, req resource.Config
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceSSIDResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceSSID
 	var identity ApplianceSSIDIdentity
 
@@ -282,6 +283,7 @@ func (r *ApplianceSSIDResource) Create(ctx context.Context, req resource.CreateR
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceSSIDResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceSSID
 	var identity ApplianceSSIDIdentity
 
@@ -341,6 +343,7 @@ func (r *ApplianceSSIDResource) Read(ctx context.Context, req resource.ReadReque
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceSSIDResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceSSID
 	var identity ApplianceSSIDIdentity
 
@@ -387,6 +390,7 @@ func (r *ApplianceSSIDResource) Update(ctx context.Context, req resource.UpdateR
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceSSIDResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceSSID
 
 	// Read state

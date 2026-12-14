@@ -259,6 +259,7 @@ func (r *SwitchPortResource) Configure(_ context.Context, req resource.Configure
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SwitchPortResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan SwitchPort
 	var identity SwitchPortIdentity
 
@@ -306,6 +307,7 @@ func (r *SwitchPortResource) Create(ctx context.Context, req resource.CreateRequ
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *SwitchPortResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchPort
 	var identity SwitchPortIdentity
 
@@ -365,6 +367,7 @@ func (r *SwitchPortResource) Read(ctx context.Context, req resource.ReadRequest,
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SwitchPortResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state SwitchPort
 	var identity SwitchPortIdentity
 
@@ -403,6 +406,7 @@ func (r *SwitchPortResource) Update(ctx context.Context, req resource.UpdateRequ
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SwitchPortResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchPort
 
 	// Read state

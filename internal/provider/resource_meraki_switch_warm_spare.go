@@ -114,6 +114,7 @@ func (r *SwitchWarmSpareResource) Configure(_ context.Context, req resource.Conf
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SwitchWarmSpareResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan SwitchWarmSpare
 	var identity SwitchWarmSpareIdentity
 
@@ -161,6 +162,7 @@ func (r *SwitchWarmSpareResource) Create(ctx context.Context, req resource.Creat
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *SwitchWarmSpareResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchWarmSpare
 	var identity SwitchWarmSpareIdentity
 
@@ -220,6 +222,7 @@ func (r *SwitchWarmSpareResource) Read(ctx context.Context, req resource.ReadReq
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SwitchWarmSpareResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state SwitchWarmSpare
 	var identity SwitchWarmSpareIdentity
 
@@ -258,6 +261,7 @@ func (r *SwitchWarmSpareResource) Update(ctx context.Context, req resource.Updat
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SwitchWarmSpareResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchWarmSpare
 
 	// Read state

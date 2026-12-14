@@ -161,6 +161,7 @@ func (r *SwitchAccessControlListsResource) Configure(_ context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SwitchAccessControlListsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan SwitchAccessControlLists
 	var identity SwitchAccessControlListsIdentity
 
@@ -208,6 +209,7 @@ func (r *SwitchAccessControlListsResource) Create(ctx context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *SwitchAccessControlListsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchAccessControlLists
 	var identity SwitchAccessControlListsIdentity
 
@@ -267,6 +269,7 @@ func (r *SwitchAccessControlListsResource) Read(ctx context.Context, req resourc
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SwitchAccessControlListsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state SwitchAccessControlLists
 	var identity SwitchAccessControlListsIdentity
 
@@ -305,6 +308,7 @@ func (r *SwitchAccessControlListsResource) Update(ctx context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SwitchAccessControlListsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchAccessControlLists
 
 	// Read state

@@ -131,6 +131,7 @@ func (r *ApplianceContentFilteringResource) Configure(_ context.Context, req res
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceContentFilteringResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceContentFiltering
 	var identity ApplianceContentFilteringIdentity
 
@@ -178,6 +179,7 @@ func (r *ApplianceContentFilteringResource) Create(ctx context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceContentFilteringResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceContentFiltering
 	var identity ApplianceContentFilteringIdentity
 
@@ -237,6 +239,7 @@ func (r *ApplianceContentFilteringResource) Read(ctx context.Context, req resour
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceContentFilteringResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceContentFiltering
 	var identity ApplianceContentFilteringIdentity
 
@@ -275,6 +278,7 @@ func (r *ApplianceContentFilteringResource) Update(ctx context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceContentFilteringResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceContentFiltering
 
 	// Read state

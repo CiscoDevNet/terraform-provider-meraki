@@ -208,6 +208,7 @@ func (r *SwitchRoutingOSPFResource) Configure(_ context.Context, req resource.Co
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SwitchRoutingOSPFResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan SwitchRoutingOSPF
 	var identity SwitchRoutingOSPFIdentity
 
@@ -263,6 +264,7 @@ func (r *SwitchRoutingOSPFResource) Create(ctx context.Context, req resource.Cre
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *SwitchRoutingOSPFResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchRoutingOSPF
 	var identity SwitchRoutingOSPFIdentity
 
@@ -322,6 +324,7 @@ func (r *SwitchRoutingOSPFResource) Read(ctx context.Context, req resource.ReadR
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SwitchRoutingOSPFResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state SwitchRoutingOSPF
 	var identity SwitchRoutingOSPFIdentity
 
@@ -368,6 +371,7 @@ func (r *SwitchRoutingOSPFResource) Update(ctx context.Context, req resource.Upd
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SwitchRoutingOSPFResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchRoutingOSPF
 
 	// Read state

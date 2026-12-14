@@ -125,6 +125,7 @@ func (r *NetworkClientPolicyResource) Configure(_ context.Context, req resource.
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *NetworkClientPolicyResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan NetworkClientPolicy
 	var identity NetworkClientPolicyIdentity
 
@@ -172,6 +173,7 @@ func (r *NetworkClientPolicyResource) Create(ctx context.Context, req resource.C
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *NetworkClientPolicyResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state NetworkClientPolicy
 	var identity NetworkClientPolicyIdentity
 
@@ -231,6 +233,7 @@ func (r *NetworkClientPolicyResource) Read(ctx context.Context, req resource.Rea
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *NetworkClientPolicyResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state NetworkClientPolicy
 	var identity NetworkClientPolicyIdentity
 
@@ -269,6 +272,7 @@ func (r *NetworkClientPolicyResource) Update(ctx context.Context, req resource.U
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *NetworkClientPolicyResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state NetworkClientPolicy
 
 	// Read state

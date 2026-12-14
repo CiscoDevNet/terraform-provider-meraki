@@ -137,6 +137,7 @@ func (r *NetworkWirelessRadioRRMResource) Configure(_ context.Context, req resou
 // End of section. //template:end model
 
 func (r *NetworkWirelessRadioRRMResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan NetworkWirelessRadioRRM
 	var identity NetworkWirelessRadioRRMIdentity
 
@@ -188,6 +189,7 @@ func (r *NetworkWirelessRadioRRMResource) Create(ctx context.Context, req resour
 }
 
 func (r *NetworkWirelessRadioRRMResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state NetworkWirelessRadioRRM
 	var identity NetworkWirelessRadioRRMIdentity
 
@@ -263,6 +265,7 @@ func (r *NetworkWirelessRadioRRMResource) Read(ctx context.Context, req resource
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *NetworkWirelessRadioRRMResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state NetworkWirelessRadioRRM
 	var identity NetworkWirelessRadioRRMIdentity
 
@@ -301,6 +304,7 @@ func (r *NetworkWirelessRadioRRMResource) Update(ctx context.Context, req resour
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *NetworkWirelessRadioRRMResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state NetworkWirelessRadioRRM
 
 	// Read state

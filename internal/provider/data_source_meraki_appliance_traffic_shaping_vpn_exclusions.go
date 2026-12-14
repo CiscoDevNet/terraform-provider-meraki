@@ -177,6 +177,7 @@ func (d *ApplianceTrafficShapingVPNExclusionsDataSource) Configure(_ context.Con
 // End of section. //template:end model
 
 func (d *ApplianceTrafficShapingVPNExclusionsDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceApplianceTrafficShapingVPNExclusions
 
 	// Read config

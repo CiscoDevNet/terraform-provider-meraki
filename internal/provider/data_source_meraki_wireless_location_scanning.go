@@ -89,6 +89,7 @@ func (d *WirelessLocationScanningDataSource) Configure(_ context.Context, req da
 // End of section. //template:end model
 
 func (d *WirelessLocationScanningDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceWirelessLocationScanning
 
 	// Read config

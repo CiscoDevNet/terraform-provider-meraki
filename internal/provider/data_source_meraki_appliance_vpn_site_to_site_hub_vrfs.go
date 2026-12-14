@@ -102,6 +102,7 @@ func (d *ApplianceVPNSiteToSiteHubVRFsDataSource) Configure(_ context.Context, r
 // instead of the N_* IDs used by the organization-level hubs VRFs endpoint
 // that cannot be inferred from the L_* network IDs.
 func (d *ApplianceVPNSiteToSiteHubVRFsDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceApplianceVPNSiteToSiteHubVRFs
 
 	// Read config

@@ -138,6 +138,7 @@ func (r *OrganizationInventoryClaimResource) Configure(_ context.Context, req re
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *OrganizationInventoryClaimResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan OrganizationInventoryClaim
 	var identity OrganizationInventoryClaimIdentity
 
@@ -173,6 +174,7 @@ func (r *OrganizationInventoryClaimResource) Create(ctx context.Context, req res
 // End of section. //template:end create
 
 func (r *OrganizationInventoryClaimResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state OrganizationInventoryClaim
 	var identity OrganizationInventoryClaimIdentity
 
@@ -246,6 +248,7 @@ func (r *OrganizationInventoryClaimResource) Read(ctx context.Context, req resou
 }
 
 func (r *OrganizationInventoryClaimResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state OrganizationInventoryClaim
 
 	// Read plan
@@ -321,6 +324,7 @@ func (r *OrganizationInventoryClaimResource) Update(ctx context.Context, req res
 }
 
 func (r *OrganizationInventoryClaimResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state OrganizationInventoryClaim
 
 	// Read state

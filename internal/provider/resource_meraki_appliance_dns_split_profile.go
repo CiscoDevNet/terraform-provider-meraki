@@ -125,6 +125,7 @@ func (r *ApplianceDNSSplitProfileResource) Configure(_ context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceDNSSplitProfileResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceDNSSplitProfile
 	var identity ApplianceDNSSplitProfileIdentity
 
@@ -162,6 +163,7 @@ func (r *ApplianceDNSSplitProfileResource) Create(ctx context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceDNSSplitProfileResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceDNSSplitProfile
 	var identity ApplianceDNSSplitProfileIdentity
 
@@ -233,6 +235,7 @@ func (r *ApplianceDNSSplitProfileResource) Read(ctx context.Context, req resourc
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceDNSSplitProfileResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceDNSSplitProfile
 	var identity ApplianceDNSSplitProfileIdentity
 
@@ -271,6 +274,7 @@ func (r *ApplianceDNSSplitProfileResource) Update(ctx context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceDNSSplitProfileResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceDNSSplitProfile
 
 	// Read state

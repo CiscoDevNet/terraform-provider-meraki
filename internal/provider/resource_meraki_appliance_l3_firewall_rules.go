@@ -158,6 +158,7 @@ func (r *ApplianceL3FirewallRulesResource) Configure(_ context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceL3FirewallRulesResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceL3FirewallRules
 	var identity ApplianceL3FirewallRulesIdentity
 
@@ -205,6 +206,7 @@ func (r *ApplianceL3FirewallRulesResource) Create(ctx context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceL3FirewallRulesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceL3FirewallRules
 	var identity ApplianceL3FirewallRulesIdentity
 
@@ -264,6 +266,7 @@ func (r *ApplianceL3FirewallRulesResource) Read(ctx context.Context, req resourc
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceL3FirewallRulesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceL3FirewallRules
 	var identity ApplianceL3FirewallRulesIdentity
 
@@ -302,6 +305,7 @@ func (r *ApplianceL3FirewallRulesResource) Update(ctx context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceL3FirewallRulesResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceL3FirewallRules
 
 	// Read state

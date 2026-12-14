@@ -154,6 +154,7 @@ func (r *ApplianceInboundCellularFirewallRulesResource) Configure(_ context.Cont
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceInboundCellularFirewallRulesResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceInboundCellularFirewallRules
 	var identity ApplianceInboundCellularFirewallRulesIdentity
 
@@ -201,6 +202,7 @@ func (r *ApplianceInboundCellularFirewallRulesResource) Create(ctx context.Conte
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceInboundCellularFirewallRulesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceInboundCellularFirewallRules
 	var identity ApplianceInboundCellularFirewallRulesIdentity
 
@@ -260,6 +262,7 @@ func (r *ApplianceInboundCellularFirewallRulesResource) Read(ctx context.Context
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceInboundCellularFirewallRulesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceInboundCellularFirewallRules
 	var identity ApplianceInboundCellularFirewallRulesIdentity
 
@@ -298,6 +301,7 @@ func (r *ApplianceInboundCellularFirewallRulesResource) Update(ctx context.Conte
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceInboundCellularFirewallRulesResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceInboundCellularFirewallRules
 
 	// Read state

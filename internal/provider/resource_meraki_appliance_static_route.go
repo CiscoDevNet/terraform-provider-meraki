@@ -139,6 +139,7 @@ func (r *ApplianceStaticRouteResource) Configure(_ context.Context, req resource
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceStaticRouteResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceStaticRoute
 	var identity ApplianceStaticRouteIdentity
 
@@ -176,6 +177,7 @@ func (r *ApplianceStaticRouteResource) Create(ctx context.Context, req resource.
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceStaticRouteResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceStaticRoute
 	var identity ApplianceStaticRouteIdentity
 
@@ -235,6 +237,7 @@ func (r *ApplianceStaticRouteResource) Read(ctx context.Context, req resource.Re
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceStaticRouteResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceStaticRoute
 	var identity ApplianceStaticRouteIdentity
 
@@ -273,6 +276,7 @@ func (r *ApplianceStaticRouteResource) Update(ctx context.Context, req resource.
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceStaticRouteResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceStaticRoute
 
 	// Read state
