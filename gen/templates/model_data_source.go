@@ -36,6 +36,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/netascode/go-meraki"
 	"github.com/tidwall/gjson"
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 )
 
 // End of section. //template:end imports

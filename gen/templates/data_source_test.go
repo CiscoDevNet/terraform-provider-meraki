@@ -21,6 +21,7 @@ package provider
 // Section below is generated&owned by "gen/generator.go". //template:begin imports
 import (
 	"testing"
+	"os"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )

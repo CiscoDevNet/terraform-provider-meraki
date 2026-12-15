@@ -63,13 +63,13 @@ test:
 gen:
 	go run gen/load_models.go
 ifeq ($(NAME),)
-	go run ./gen/generator.go -a
+	go run ./gen/definition.go -a
 	go run ./gen/generator.go
 else ifeq ($(SPEC_PATH),)
 	go run ./gen/generator.go X "$(NAME)"
 else
 ifdef FORCE_BETA_SPEC
-	go run ./gen/definition.go "$(SPEC_PATH)" "$(NAME)" --early-access
+	go run ./gen/definition.go -early-access "$(SPEC_PATH)" "$(NAME)"
 else
 	go run ./gen/definition.go "$(SPEC_PATH)" "$(NAME)"
 endif
