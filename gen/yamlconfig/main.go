@@ -555,6 +555,11 @@ func GetBulkItemIdTfName(config YamlConfig) string {
 	return "id"
 }
 
+// IsDeviceScoped returns true if the resource's endpoint is below /devices/{serial}
+func IsDeviceScoped(config YamlConfig) bool {
+	return strings.HasPrefix(config.RestEndpoint, "/devices/")
+}
+
 // IsSingleton returns true if the resource is a singleton
 func IsSingleton(config YamlConfig) bool {
 	return config.PutCreate && config.NoDelete && !config.NoRead
@@ -711,6 +716,7 @@ var Functions = template.FuncMap{
 	"getBulkItemId":             GetBulkItemId,
 	"getBulkItemIdTfName":       GetBulkItemIdTfName,
 	"isSingleton":               IsSingleton,
+	"isDeviceScoped":            IsDeviceScoped,
 	"hasSensitiveAttr":          HasSensitiveAttr,
 	"hasSensitiveAttrRecursive": HasSensitiveAttrRecursive,
 	"hasWriteOnly":              HasWriteOnly,

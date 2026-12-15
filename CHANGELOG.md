@@ -1,3 +1,7 @@
+## Unreleased
+
+- Retry creating device-scoped resources (for example `meraki_device` and `meraki_switch_port`) while a device that was just claimed into a network is not ready yet (404, 308, or 400 "Device does not belong to a network"), up to the new `device_not_ready_retry_timeout` provider attribute (default 15 minutes), [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/341)
+
 ## 1.17.0
 
 - Add `copy_from_network_id` attribute to `meraki_network` resource, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/325)
