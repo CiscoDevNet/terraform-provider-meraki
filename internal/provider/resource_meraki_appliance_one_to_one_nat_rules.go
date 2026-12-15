@@ -161,6 +161,7 @@ func (r *ApplianceOneToOneNATRulesResource) Configure(_ context.Context, req res
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceOneToOneNATRulesResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceOneToOneNATRules
 	var identity ApplianceOneToOneNATRulesIdentity
 
@@ -208,6 +209,7 @@ func (r *ApplianceOneToOneNATRulesResource) Create(ctx context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceOneToOneNATRulesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceOneToOneNATRules
 	var identity ApplianceOneToOneNATRulesIdentity
 
@@ -267,6 +269,7 @@ func (r *ApplianceOneToOneNATRulesResource) Read(ctx context.Context, req resour
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceOneToOneNATRulesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceOneToOneNATRules
 	var identity ApplianceOneToOneNATRulesIdentity
 
@@ -305,6 +308,7 @@ func (r *ApplianceOneToOneNATRulesResource) Update(ctx context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceOneToOneNATRulesResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceOneToOneNATRules
 
 	// Read state

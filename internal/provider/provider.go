@@ -30,6 +30,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/action"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
+	"github.com/hashicorp/terraform-plugin-framework/provider/metaschema"
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
@@ -40,6 +41,7 @@ import (
 
 // Ensure provider defined types fully satisfy framework interfaces
 var _ provider.ProviderWithActions = &MerakiProvider{}
+var _ provider.ProviderWithMetaSchema = &MerakiProvider{}
 
 // MerakiProvider defines the provider implementation.
 type MerakiProvider struct {
@@ -70,6 +72,17 @@ type MerakiProviderData struct {
 func (p *MerakiProvider) Metadata(_ context.Context, _ provider.MetadataRequest, resp *provider.MetadataResponse) {
 	resp.TypeName = "meraki"
 	resp.Version = p.version
+}
+
+func (p *MerakiProvider) MetaSchema(_ context.Context, _ provider.MetaSchemaRequest, resp *provider.MetaSchemaResponse) {
+	resp.Schema = metaschema.Schema{
+		Attributes: map[string]metaschema.Attribute{
+			"module_name": metaschema.StringAttribute{
+				MarkdownDescription: "Identifier a Network-as-Code module sets via `provider_meta` so that Meraki API traffic can be attributed to the module. Appended to the HTTP User-Agent. Not intended to be set directly by users.",
+				Optional:            true,
+			},
+		},
+	}
 }
 
 func (p *MerakiProvider) Schema(ctx context.Context, req provider.SchemaRequest, resp *provider.SchemaResponse) {

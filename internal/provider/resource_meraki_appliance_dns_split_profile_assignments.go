@@ -123,6 +123,7 @@ func (r *ApplianceDNSSplitProfileAssignmentsResource) Configure(_ context.Contex
 // End of section. //template:end model
 
 func (r *ApplianceDNSSplitProfileAssignmentsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceDNSSplitProfileAssignments
 	var identity ApplianceDNSSplitProfileAssignmentsIdentity
 
@@ -161,6 +162,7 @@ func (r *ApplianceDNSSplitProfileAssignmentsResource) Create(ctx context.Context
 }
 
 func (r *ApplianceDNSSplitProfileAssignmentsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceDNSSplitProfileAssignments
 	var identity ApplianceDNSSplitProfileAssignmentsIdentity
 
@@ -209,6 +211,7 @@ func (r *ApplianceDNSSplitProfileAssignmentsResource) Read(ctx context.Context, 
 }
 
 func (r *ApplianceDNSSplitProfileAssignmentsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceDNSSplitProfileAssignments
 
 	// Read plan
@@ -271,6 +274,7 @@ func (r *ApplianceDNSSplitProfileAssignmentsResource) Update(ctx context.Context
 }
 
 func (r *ApplianceDNSSplitProfileAssignmentsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceDNSSplitProfileAssignments
 
 	// Read state

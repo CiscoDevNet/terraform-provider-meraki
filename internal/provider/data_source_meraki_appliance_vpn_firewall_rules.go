@@ -126,6 +126,7 @@ func (d *ApplianceVPNFirewallRulesDataSource) Configure(_ context.Context, req d
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (d *ApplianceVPNFirewallRulesDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceApplianceVPNFirewallRules
 
 	// Read config

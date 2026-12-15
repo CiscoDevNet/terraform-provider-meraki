@@ -138,6 +138,7 @@ func (r *OrganizationExtensionsThousandEyesNetworkResource) Configure(_ context.
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *OrganizationExtensionsThousandEyesNetworkResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan OrganizationExtensionsThousandEyesNetwork
 	var identity OrganizationExtensionsThousandEyesNetworkIdentity
 
@@ -175,6 +176,7 @@ func (r *OrganizationExtensionsThousandEyesNetworkResource) Create(ctx context.C
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *OrganizationExtensionsThousandEyesNetworkResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state OrganizationExtensionsThousandEyesNetwork
 	var identity OrganizationExtensionsThousandEyesNetworkIdentity
 
@@ -234,6 +236,7 @@ func (r *OrganizationExtensionsThousandEyesNetworkResource) Read(ctx context.Con
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *OrganizationExtensionsThousandEyesNetworkResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state OrganizationExtensionsThousandEyesNetwork
 	var identity OrganizationExtensionsThousandEyesNetworkIdentity
 
@@ -272,6 +275,7 @@ func (r *OrganizationExtensionsThousandEyesNetworkResource) Update(ctx context.C
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *OrganizationExtensionsThousandEyesNetworkResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state OrganizationExtensionsThousandEyesNetwork
 
 	// Read state

@@ -118,6 +118,7 @@ func (d *OrganizationExtensionsThousandEyesNetworksDataSource) Configure(_ conte
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (d *OrganizationExtensionsThousandEyesNetworksDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceOrganizationExtensionsThousandEyesNetworks
 
 	// Read config

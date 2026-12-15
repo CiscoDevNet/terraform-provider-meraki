@@ -118,6 +118,7 @@ func (r *SMTargetGroupResource) Configure(_ context.Context, req resource.Config
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SMTargetGroupResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan SMTargetGroup
 	var identity SMTargetGroupIdentity
 
@@ -155,6 +156,7 @@ func (r *SMTargetGroupResource) Create(ctx context.Context, req resource.CreateR
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *SMTargetGroupResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SMTargetGroup
 	var identity SMTargetGroupIdentity
 
@@ -214,6 +216,7 @@ func (r *SMTargetGroupResource) Read(ctx context.Context, req resource.ReadReque
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SMTargetGroupResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state SMTargetGroup
 	var identity SMTargetGroupIdentity
 
@@ -252,6 +255,7 @@ func (r *SMTargetGroupResource) Update(ctx context.Context, req resource.UpdateR
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SMTargetGroupResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SMTargetGroup
 
 	// Read state

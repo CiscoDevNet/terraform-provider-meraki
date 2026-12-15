@@ -280,6 +280,7 @@ func (r *ApplianceUplinksSettingsResource) Configure(_ context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceUplinksSettingsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceUplinksSettings
 	var identity ApplianceUplinksSettingsIdentity
 
@@ -335,6 +336,7 @@ func (r *ApplianceUplinksSettingsResource) Create(ctx context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceUplinksSettingsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceUplinksSettings
 	var identity ApplianceUplinksSettingsIdentity
 
@@ -394,6 +396,7 @@ func (r *ApplianceUplinksSettingsResource) Read(ctx context.Context, req resourc
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceUplinksSettingsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceUplinksSettings
 	var identity ApplianceUplinksSettingsIdentity
 
@@ -440,6 +443,7 @@ func (r *ApplianceUplinksSettingsResource) Update(ctx context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceUplinksSettingsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceUplinksSettings
 
 	// Read state

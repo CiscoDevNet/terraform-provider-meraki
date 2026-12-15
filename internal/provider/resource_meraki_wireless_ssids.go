@@ -619,6 +619,7 @@ func (r *WirelessSSIDsResource) Configure(_ context.Context, req resource.Config
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *WirelessSSIDsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ResourceWirelessSSIDs
 	var identity ResourceWirelessSSIDsIdentity
 
@@ -666,6 +667,7 @@ func (r *WirelessSSIDsResource) Create(ctx context.Context, req resource.CreateR
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *WirelessSSIDsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceWirelessSSIDs
 	var identity ResourceWirelessSSIDsIdentity
 
@@ -729,6 +731,7 @@ func (r *WirelessSSIDsResource) Read(ctx context.Context, req resource.ReadReque
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *WirelessSSIDsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ResourceWirelessSSIDs
 
 	// Read plan
@@ -821,6 +824,7 @@ func (r *WirelessSSIDsResource) Update(ctx context.Context, req resource.UpdateR
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *WirelessSSIDsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceWirelessSSIDs
 
 	// Read state

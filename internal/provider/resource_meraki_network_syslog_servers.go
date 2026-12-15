@@ -128,6 +128,7 @@ func (r *NetworkSyslogServersResource) Configure(_ context.Context, req resource
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *NetworkSyslogServersResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan NetworkSyslogServers
 	var identity NetworkSyslogServersIdentity
 
@@ -175,6 +176,7 @@ func (r *NetworkSyslogServersResource) Create(ctx context.Context, req resource.
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *NetworkSyslogServersResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state NetworkSyslogServers
 	var identity NetworkSyslogServersIdentity
 
@@ -234,6 +236,7 @@ func (r *NetworkSyslogServersResource) Read(ctx context.Context, req resource.Re
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *NetworkSyslogServersResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state NetworkSyslogServers
 	var identity NetworkSyslogServersIdentity
 
@@ -272,6 +275,7 @@ func (r *NetworkSyslogServersResource) Update(ctx context.Context, req resource.
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *NetworkSyslogServersResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state NetworkSyslogServers
 
 	// Read state

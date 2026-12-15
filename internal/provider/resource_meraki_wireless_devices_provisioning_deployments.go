@@ -205,6 +205,7 @@ func deploymentIdsBySerial(res meraki.Res) map[string]string {
 }
 
 func (r *WirelessDevicesProvisioningDeploymentsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ResourceWirelessDevicesProvisioningDeployments
 	var identity ResourceWirelessDevicesProvisioningDeploymentsIdentity
 
@@ -245,6 +246,7 @@ func (r *WirelessDevicesProvisioningDeploymentsResource) Create(ctx context.Cont
 // Read refreshes the deployments from the organization-wide list. On a regular refresh the
 // configured `status` of each deployment is kept, while import reads the current ones.
 func (r *WirelessDevicesProvisioningDeploymentsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceWirelessDevicesProvisioningDeployments
 	var identity ResourceWirelessDevicesProvisioningDeploymentsIdentity
 
@@ -315,6 +317,7 @@ func (r *WirelessDevicesProvisioningDeploymentsResource) Read(ctx context.Contex
 }
 
 func (r *WirelessDevicesProvisioningDeploymentsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ResourceWirelessDevicesProvisioningDeployments
 
 	// Read plan
@@ -403,6 +406,7 @@ func (r *WirelessDevicesProvisioningDeploymentsResource) Update(ctx context.Cont
 }
 
 func (r *WirelessDevicesProvisioningDeploymentsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceWirelessDevicesProvisioningDeployments
 
 	// Read state

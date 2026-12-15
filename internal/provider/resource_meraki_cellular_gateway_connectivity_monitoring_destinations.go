@@ -126,6 +126,7 @@ func (r *CellularGatewayConnectivityMonitoringDestinationsResource) Configure(_ 
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *CellularGatewayConnectivityMonitoringDestinationsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan CellularGatewayConnectivityMonitoringDestinations
 	var identity CellularGatewayConnectivityMonitoringDestinationsIdentity
 
@@ -173,6 +174,7 @@ func (r *CellularGatewayConnectivityMonitoringDestinationsResource) Create(ctx c
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *CellularGatewayConnectivityMonitoringDestinationsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state CellularGatewayConnectivityMonitoringDestinations
 	var identity CellularGatewayConnectivityMonitoringDestinationsIdentity
 
@@ -232,6 +234,7 @@ func (r *CellularGatewayConnectivityMonitoringDestinationsResource) Read(ctx con
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *CellularGatewayConnectivityMonitoringDestinationsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state CellularGatewayConnectivityMonitoringDestinations
 	var identity CellularGatewayConnectivityMonitoringDestinationsIdentity
 
@@ -270,6 +273,7 @@ func (r *CellularGatewayConnectivityMonitoringDestinationsResource) Update(ctx c
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *CellularGatewayConnectivityMonitoringDestinationsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state CellularGatewayConnectivityMonitoringDestinations
 
 	// Read state

@@ -180,6 +180,7 @@ func (d *OrganizationBrandingPoliciesDataSource) Configure(_ context.Context, re
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (d *OrganizationBrandingPoliciesDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceOrganizationBrandingPolicies
 
 	// Read config

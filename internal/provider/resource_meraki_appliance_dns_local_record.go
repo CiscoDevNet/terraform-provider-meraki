@@ -123,6 +123,7 @@ func (r *ApplianceDNSLocalRecordResource) Configure(_ context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceDNSLocalRecordResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceDNSLocalRecord
 	var identity ApplianceDNSLocalRecordIdentity
 
@@ -160,6 +161,7 @@ func (r *ApplianceDNSLocalRecordResource) Create(ctx context.Context, req resour
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceDNSLocalRecordResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceDNSLocalRecord
 	var identity ApplianceDNSLocalRecordIdentity
 
@@ -231,6 +233,7 @@ func (r *ApplianceDNSLocalRecordResource) Read(ctx context.Context, req resource
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceDNSLocalRecordResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceDNSLocalRecord
 	var identity ApplianceDNSLocalRecordIdentity
 
@@ -267,6 +270,7 @@ func (r *ApplianceDNSLocalRecordResource) Update(ctx context.Context, req resour
 // End of section. //template:end update
 
 func (r *ApplianceDNSLocalRecordResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceDNSLocalRecord
 
 	// Read state

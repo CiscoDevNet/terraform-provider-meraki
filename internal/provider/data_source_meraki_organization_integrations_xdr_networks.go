@@ -99,6 +99,7 @@ func (d *OrganizationIntegrationsXDRNetworksDataSource) Configure(_ context.Cont
 // End of section. //template:end model
 
 func (d *OrganizationIntegrationsXDRNetworksDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceOrganizationIntegrationsXDRNetworks
 
 	// Read config

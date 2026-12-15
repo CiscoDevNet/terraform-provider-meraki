@@ -113,6 +113,7 @@ func (r *WirelessAirMarshalSettingsResource) Configure(_ context.Context, req re
 // End of section. //template:end model
 
 func (r *WirelessAirMarshalSettingsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan WirelessAirMarshalSettings
 	var identity WirelessAirMarshalSettingsIdentity
 
@@ -164,6 +165,7 @@ func (r *WirelessAirMarshalSettingsResource) Create(ctx context.Context, req res
 }
 
 func (r *WirelessAirMarshalSettingsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessAirMarshalSettings
 	var identity WirelessAirMarshalSettingsIdentity
 
@@ -238,6 +240,7 @@ func (r *WirelessAirMarshalSettingsResource) Read(ctx context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *WirelessAirMarshalSettingsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state WirelessAirMarshalSettings
 	var identity WirelessAirMarshalSettingsIdentity
 
@@ -276,6 +279,7 @@ func (r *WirelessAirMarshalSettingsResource) Update(ctx context.Context, req res
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *WirelessAirMarshalSettingsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessAirMarshalSettings
 
 	// Read state

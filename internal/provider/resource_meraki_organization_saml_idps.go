@@ -137,6 +137,7 @@ func (r *OrganizationSAMLIdPsResource) Configure(_ context.Context, req resource
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *OrganizationSAMLIdPsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ResourceOrganizationSAMLIdPs
 	var identity ResourceOrganizationSAMLIdPsIdentity
 
@@ -187,6 +188,7 @@ func (r *OrganizationSAMLIdPsResource) Create(ctx context.Context, req resource.
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *OrganizationSAMLIdPsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceOrganizationSAMLIdPs
 	var identity ResourceOrganizationSAMLIdPsIdentity
 
@@ -250,6 +252,7 @@ func (r *OrganizationSAMLIdPsResource) Read(ctx context.Context, req resource.Re
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *OrganizationSAMLIdPsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ResourceOrganizationSAMLIdPs
 
 	// Read plan
@@ -351,6 +354,7 @@ func (r *OrganizationSAMLIdPsResource) Update(ctx context.Context, req resource.
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *OrganizationSAMLIdPsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceOrganizationSAMLIdPs
 
 	// Read state

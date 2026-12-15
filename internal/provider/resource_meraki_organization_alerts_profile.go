@@ -174,6 +174,7 @@ func (r *OrganizationAlertsProfileResource) Configure(_ context.Context, req res
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *OrganizationAlertsProfileResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan OrganizationAlertsProfile
 	var identity OrganizationAlertsProfileIdentity
 
@@ -211,6 +212,7 @@ func (r *OrganizationAlertsProfileResource) Create(ctx context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *OrganizationAlertsProfileResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state OrganizationAlertsProfile
 	var identity OrganizationAlertsProfileIdentity
 
@@ -282,6 +284,7 @@ func (r *OrganizationAlertsProfileResource) Read(ctx context.Context, req resour
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *OrganizationAlertsProfileResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state OrganizationAlertsProfile
 	var identity OrganizationAlertsProfileIdentity
 
@@ -320,6 +323,7 @@ func (r *OrganizationAlertsProfileResource) Update(ctx context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *OrganizationAlertsProfileResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state OrganizationAlertsProfile
 
 	// Read state

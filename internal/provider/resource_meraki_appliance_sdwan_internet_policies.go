@@ -209,6 +209,7 @@ func (r *ApplianceSDWANInternetPoliciesResource) Configure(_ context.Context, re
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceSDWANInternetPoliciesResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceSDWANInternetPolicies
 	var identity ApplianceSDWANInternetPoliciesIdentity
 
@@ -246,6 +247,7 @@ func (r *ApplianceSDWANInternetPoliciesResource) Create(ctx context.Context, req
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceSDWANInternetPoliciesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceSDWANInternetPolicies
 	var identity ApplianceSDWANInternetPoliciesIdentity
 
@@ -282,6 +284,7 @@ func (r *ApplianceSDWANInternetPoliciesResource) Read(ctx context.Context, req r
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceSDWANInternetPoliciesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceSDWANInternetPolicies
 	var identity ApplianceSDWANInternetPoliciesIdentity
 
@@ -320,6 +323,7 @@ func (r *ApplianceSDWANInternetPoliciesResource) Update(ctx context.Context, req
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceSDWANInternetPoliciesResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceSDWANInternetPolicies
 
 	// Read state

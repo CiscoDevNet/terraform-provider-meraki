@@ -291,6 +291,7 @@ func (r *SensorAlertsProfileResource) Configure(_ context.Context, req resource.
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SensorAlertsProfileResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan SensorAlertsProfile
 	var identity SensorAlertsProfileIdentity
 
@@ -328,6 +329,7 @@ func (r *SensorAlertsProfileResource) Create(ctx context.Context, req resource.C
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *SensorAlertsProfileResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SensorAlertsProfile
 	var identity SensorAlertsProfileIdentity
 
@@ -387,6 +389,7 @@ func (r *SensorAlertsProfileResource) Read(ctx context.Context, req resource.Rea
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SensorAlertsProfileResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state SensorAlertsProfile
 	var identity SensorAlertsProfileIdentity
 
@@ -425,6 +428,7 @@ func (r *SensorAlertsProfileResource) Update(ctx context.Context, req resource.U
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SensorAlertsProfileResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SensorAlertsProfile
 
 	// Read state

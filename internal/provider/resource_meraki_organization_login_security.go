@@ -174,6 +174,7 @@ func (r *OrganizationLoginSecurityResource) Configure(_ context.Context, req res
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *OrganizationLoginSecurityResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan OrganizationLoginSecurity
 	var identity OrganizationLoginSecurityIdentity
 
@@ -221,6 +222,7 @@ func (r *OrganizationLoginSecurityResource) Create(ctx context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *OrganizationLoginSecurityResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state OrganizationLoginSecurity
 	var identity OrganizationLoginSecurityIdentity
 
@@ -280,6 +282,7 @@ func (r *OrganizationLoginSecurityResource) Read(ctx context.Context, req resour
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *OrganizationLoginSecurityResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state OrganizationLoginSecurity
 	var identity OrganizationLoginSecurityIdentity
 
@@ -318,6 +321,7 @@ func (r *OrganizationLoginSecurityResource) Update(ctx context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *OrganizationLoginSecurityResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state OrganizationLoginSecurity
 
 	// Read state

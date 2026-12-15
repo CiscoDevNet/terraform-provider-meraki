@@ -186,6 +186,7 @@ func (r *SwitchOrganizationPortsProfilesAutomationResource) Configure(_ context.
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SwitchOrganizationPortsProfilesAutomationResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan SwitchOrganizationPortsProfilesAutomation
 	var identity SwitchOrganizationPortsProfilesAutomationIdentity
 
@@ -221,6 +222,7 @@ func (r *SwitchOrganizationPortsProfilesAutomationResource) Create(ctx context.C
 // End of section. //template:end create
 
 func (r *SwitchOrganizationPortsProfilesAutomationResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchOrganizationPortsProfilesAutomation
 	var identity SwitchOrganizationPortsProfilesAutomationIdentity
 
@@ -286,6 +288,7 @@ func (r *SwitchOrganizationPortsProfilesAutomationResource) Read(ctx context.Con
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SwitchOrganizationPortsProfilesAutomationResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state SwitchOrganizationPortsProfilesAutomation
 	var identity SwitchOrganizationPortsProfilesAutomationIdentity
 
@@ -324,6 +327,7 @@ func (r *SwitchOrganizationPortsProfilesAutomationResource) Update(ctx context.C
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SwitchOrganizationPortsProfilesAutomationResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchOrganizationPortsProfilesAutomation
 
 	// Read state

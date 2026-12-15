@@ -325,6 +325,7 @@ func (d *CameraQualityRetentionProfileDataSource) Configure(_ context.Context, r
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (d *CameraQualityRetentionProfileDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceCameraQualityRetentionProfile
 
 	// Read config

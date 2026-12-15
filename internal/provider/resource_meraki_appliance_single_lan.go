@@ -165,6 +165,7 @@ func (r *ApplianceSingleLANResource) Configure(_ context.Context, req resource.C
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceSingleLANResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceSingleLAN
 	var identity ApplianceSingleLANIdentity
 
@@ -212,6 +213,7 @@ func (r *ApplianceSingleLANResource) Create(ctx context.Context, req resource.Cr
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceSingleLANResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceSingleLAN
 	var identity ApplianceSingleLANIdentity
 
@@ -271,6 +273,7 @@ func (r *ApplianceSingleLANResource) Read(ctx context.Context, req resource.Read
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceSingleLANResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceSingleLAN
 	var identity ApplianceSingleLANIdentity
 
@@ -309,6 +312,7 @@ func (r *ApplianceSingleLANResource) Update(ctx context.Context, req resource.Up
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceSingleLANResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceSingleLAN
 
 	// Read state

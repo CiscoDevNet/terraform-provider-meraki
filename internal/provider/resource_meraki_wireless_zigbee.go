@@ -155,6 +155,7 @@ func (r *WirelessZigbeeResource) Configure(_ context.Context, req resource.Confi
 // End of section. //template:end model
 
 func (r *WirelessZigbeeResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan WirelessZigbee
 	var identity WirelessZigbeeIdentity
 
@@ -214,6 +215,7 @@ func (r *WirelessZigbeeResource) Create(ctx context.Context, req resource.Create
 }
 
 func (r *WirelessZigbeeResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessZigbee
 	var identity WirelessZigbeeIdentity
 
@@ -288,6 +290,7 @@ func (r *WirelessZigbeeResource) Read(ctx context.Context, req resource.ReadRequ
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *WirelessZigbeeResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state WirelessZigbee
 	var identity WirelessZigbeeIdentity
 
@@ -334,6 +337,7 @@ func (r *WirelessZigbeeResource) Update(ctx context.Context, req resource.Update
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *WirelessZigbeeResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessZigbee
 
 	// Read state

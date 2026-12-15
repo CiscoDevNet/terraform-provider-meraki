@@ -110,6 +110,7 @@ func (r *ApplianceVLANsSettingsResource) Configure(_ context.Context, req resour
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceVLANsSettingsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceVLANsSettings
 	var identity ApplianceVLANsSettingsIdentity
 
@@ -157,6 +158,7 @@ func (r *ApplianceVLANsSettingsResource) Create(ctx context.Context, req resourc
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceVLANsSettingsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceVLANsSettings
 	var identity ApplianceVLANsSettingsIdentity
 
@@ -216,6 +218,7 @@ func (r *ApplianceVLANsSettingsResource) Read(ctx context.Context, req resource.
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceVLANsSettingsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceVLANsSettings
 	var identity ApplianceVLANsSettingsIdentity
 
@@ -254,6 +257,7 @@ func (r *ApplianceVLANsSettingsResource) Update(ctx context.Context, req resourc
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceVLANsSettingsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceVLANsSettings
 
 	// Read state

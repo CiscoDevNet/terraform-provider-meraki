@@ -142,6 +142,7 @@ func (r *NetworkWebhookPayloadTemplateResource) Configure(_ context.Context, req
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *NetworkWebhookPayloadTemplateResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan NetworkWebhookPayloadTemplate
 	var identity NetworkWebhookPayloadTemplateIdentity
 
@@ -179,6 +180,7 @@ func (r *NetworkWebhookPayloadTemplateResource) Create(ctx context.Context, req 
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *NetworkWebhookPayloadTemplateResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state NetworkWebhookPayloadTemplate
 	var identity NetworkWebhookPayloadTemplateIdentity
 
@@ -238,6 +240,7 @@ func (r *NetworkWebhookPayloadTemplateResource) Read(ctx context.Context, req re
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *NetworkWebhookPayloadTemplateResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state NetworkWebhookPayloadTemplate
 	var identity NetworkWebhookPayloadTemplateIdentity
 
@@ -276,6 +279,7 @@ func (r *NetworkWebhookPayloadTemplateResource) Update(ctx context.Context, req 
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *NetworkWebhookPayloadTemplateResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state NetworkWebhookPayloadTemplate
 
 	// Read state

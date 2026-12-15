@@ -207,6 +207,7 @@ func (r *WirelessMQTTSettingsResource) Configure(_ context.Context, req resource
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *WirelessMQTTSettingsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan WirelessMQTTSettings
 	var identity WirelessMQTTSettingsIdentity
 
@@ -252,6 +253,7 @@ func (r *WirelessMQTTSettingsResource) Create(ctx context.Context, req resource.
 // End of section. //template:end create
 
 func (r *WirelessMQTTSettingsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessMQTTSettings
 	var identity WirelessMQTTSettingsIdentity
 
@@ -309,6 +311,7 @@ func (r *WirelessMQTTSettingsResource) Read(ctx context.Context, req resource.Re
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *WirelessMQTTSettingsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state WirelessMQTTSettings
 	var identity WirelessMQTTSettingsIdentity
 
@@ -347,6 +350,7 @@ func (r *WirelessMQTTSettingsResource) Update(ctx context.Context, req resource.
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *WirelessMQTTSettingsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessMQTTSettings
 
 	// Read state

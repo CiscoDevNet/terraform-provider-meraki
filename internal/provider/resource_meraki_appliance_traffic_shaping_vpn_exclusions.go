@@ -215,6 +215,7 @@ func (r *ApplianceTrafficShapingVPNExclusionsResource) Configure(_ context.Conte
 // End of section. //template:end model
 
 func (r *ApplianceTrafficShapingVPNExclusionsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceTrafficShapingVPNExclusions
 	var identity ApplianceTrafficShapingVPNExclusionsIdentity
 
@@ -266,6 +267,7 @@ func (r *ApplianceTrafficShapingVPNExclusionsResource) Create(ctx context.Contex
 }
 
 func (r *ApplianceTrafficShapingVPNExclusionsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceTrafficShapingVPNExclusions
 	var identity ApplianceTrafficShapingVPNExclusionsIdentity
 
@@ -348,6 +350,7 @@ func (r *ApplianceTrafficShapingVPNExclusionsResource) Read(ctx context.Context,
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceTrafficShapingVPNExclusionsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceTrafficShapingVPNExclusions
 	var identity ApplianceTrafficShapingVPNExclusionsIdentity
 
@@ -386,6 +389,7 @@ func (r *ApplianceTrafficShapingVPNExclusionsResource) Update(ctx context.Contex
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceTrafficShapingVPNExclusionsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceTrafficShapingVPNExclusions
 
 	// Read state

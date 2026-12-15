@@ -119,6 +119,7 @@ func (r *OrganizationEarlyAccessFeaturesOptInResource) Configure(_ context.Conte
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *OrganizationEarlyAccessFeaturesOptInResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan OrganizationEarlyAccessFeaturesOptIn
 	var identity OrganizationEarlyAccessFeaturesOptInIdentity
 
@@ -156,6 +157,7 @@ func (r *OrganizationEarlyAccessFeaturesOptInResource) Create(ctx context.Contex
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *OrganizationEarlyAccessFeaturesOptInResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state OrganizationEarlyAccessFeaturesOptIn
 	var identity OrganizationEarlyAccessFeaturesOptInIdentity
 
@@ -215,6 +217,7 @@ func (r *OrganizationEarlyAccessFeaturesOptInResource) Read(ctx context.Context,
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *OrganizationEarlyAccessFeaturesOptInResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state OrganizationEarlyAccessFeaturesOptIn
 	var identity OrganizationEarlyAccessFeaturesOptInIdentity
 
@@ -253,6 +256,7 @@ func (r *OrganizationEarlyAccessFeaturesOptInResource) Update(ctx context.Contex
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *OrganizationEarlyAccessFeaturesOptInResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state OrganizationEarlyAccessFeaturesOptIn
 
 	// Read state

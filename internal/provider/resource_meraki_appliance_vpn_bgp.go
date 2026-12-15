@@ -204,6 +204,7 @@ func (r *ApplianceVPNBGPResource) Configure(_ context.Context, req resource.Conf
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceVPNBGPResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceVPNBGP
 	var identity ApplianceVPNBGPIdentity
 
@@ -259,6 +260,7 @@ func (r *ApplianceVPNBGPResource) Create(ctx context.Context, req resource.Creat
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceVPNBGPResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceVPNBGP
 	var identity ApplianceVPNBGPIdentity
 
@@ -318,6 +320,7 @@ func (r *ApplianceVPNBGPResource) Read(ctx context.Context, req resource.ReadReq
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceVPNBGPResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceVPNBGP
 	var identity ApplianceVPNBGPIdentity
 
@@ -364,6 +367,7 @@ func (r *ApplianceVPNBGPResource) Update(ctx context.Context, req resource.Updat
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceVPNBGPResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceVPNBGP
 
 	// Read state

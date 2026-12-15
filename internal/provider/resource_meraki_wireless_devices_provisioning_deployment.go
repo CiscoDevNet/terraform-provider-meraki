@@ -170,6 +170,7 @@ func (r *WirelessDevicesProvisioningDeploymentResource) Configure(_ context.Cont
 // Create creates the deployment. The API only accepts batches, so the body is wrapped as
 // `{"items": [...]}` and the created deployment is read from `items.0` of the response.
 func (r *WirelessDevicesProvisioningDeploymentResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan WirelessDevicesProvisioningDeployment
 	var identity WirelessDevicesProvisioningDeploymentIdentity
 
@@ -206,6 +207,7 @@ func (r *WirelessDevicesProvisioningDeploymentResource) Create(ctx context.Conte
 // Read refreshes the deployment from the organization-wide list. On a regular refresh the
 // configured `status` is kept, while import reads the current one.
 func (r *WirelessDevicesProvisioningDeploymentResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessDevicesProvisioningDeployment
 	var identity WirelessDevicesProvisioningDeploymentIdentity
 
@@ -279,6 +281,7 @@ func (r *WirelessDevicesProvisioningDeploymentResource) Read(ctx context.Context
 // Update updates the deployment. There is no per-deployment PUT, so this is a batch PUT on the
 // collection path, with the deployment identified by the `deploymentId` inside its `items` entry.
 func (r *WirelessDevicesProvisioningDeploymentResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state WirelessDevicesProvisioningDeployment
 	var identity WirelessDevicesProvisioningDeploymentIdentity
 
@@ -317,6 +320,7 @@ func (r *WirelessDevicesProvisioningDeploymentResource) Update(ctx context.Conte
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *WirelessDevicesProvisioningDeploymentResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessDevicesProvisioningDeployment
 
 	// Read state

@@ -135,6 +135,7 @@ func (r *RoutingVRFResource) Configure(_ context.Context, req resource.Configure
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *RoutingVRFResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan RoutingVRF
 	var identity RoutingVRFIdentity
 
@@ -172,6 +173,7 @@ func (r *RoutingVRFResource) Create(ctx context.Context, req resource.CreateRequ
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *RoutingVRFResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state RoutingVRF
 	var identity RoutingVRFIdentity
 
@@ -243,6 +245,7 @@ func (r *RoutingVRFResource) Read(ctx context.Context, req resource.ReadRequest,
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *RoutingVRFResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state RoutingVRF
 	var identity RoutingVRFIdentity
 
@@ -281,6 +284,7 @@ func (r *RoutingVRFResource) Update(ctx context.Context, req resource.UpdateRequ
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *RoutingVRFResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state RoutingVRF
 
 	// Read state

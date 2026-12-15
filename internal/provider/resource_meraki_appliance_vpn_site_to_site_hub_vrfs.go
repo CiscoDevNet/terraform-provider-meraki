@@ -131,6 +131,7 @@ func (r *ApplianceVPNSiteToSiteHubVRFsResource) Configure(_ context.Context, req
 // Custom (not-generated) changes: if restoreOriginalStateOnDestroy is enabled,
 // fetch the original state using ApplianceSiteToSiteVPN's GET endpoint.
 func (r *ApplianceVPNSiteToSiteHubVRFsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceVPNSiteToSiteHubVRFs
 	var identity ApplianceVPNSiteToSiteHubVRFsIdentity
 
@@ -197,6 +198,7 @@ func (r *ApplianceVPNSiteToSiteHubVRFsResource) Create(ctx context.Context, req 
 // instead of the N_* IDs used by the organization-level hubs VRFs endpoint
 // that cannot be inferred from the L_* network IDs.
 func (r *ApplianceVPNSiteToSiteHubVRFsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceVPNSiteToSiteHubVRFs
 	var identity ApplianceVPNSiteToSiteHubVRFsIdentity
 
@@ -277,6 +279,7 @@ func (r *ApplianceVPNSiteToSiteHubVRFsResource) Read(ctx context.Context, req re
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceVPNSiteToSiteHubVRFsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceVPNSiteToSiteHubVRFs
 	var identity ApplianceVPNSiteToSiteHubVRFsIdentity
 
@@ -315,6 +318,7 @@ func (r *ApplianceVPNSiteToSiteHubVRFsResource) Update(ctx context.Context, req 
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceVPNSiteToSiteHubVRFsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceVPNSiteToSiteHubVRFs
 
 	// Read state

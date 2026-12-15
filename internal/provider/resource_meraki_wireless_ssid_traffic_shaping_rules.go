@@ -174,6 +174,7 @@ func (r *WirelessSSIDTrafficShapingRulesResource) Configure(_ context.Context, r
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *WirelessSSIDTrafficShapingRulesResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan WirelessSSIDTrafficShapingRules
 	var identity WirelessSSIDTrafficShapingRulesIdentity
 
@@ -221,6 +222,7 @@ func (r *WirelessSSIDTrafficShapingRulesResource) Create(ctx context.Context, re
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *WirelessSSIDTrafficShapingRulesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessSSIDTrafficShapingRules
 	var identity WirelessSSIDTrafficShapingRulesIdentity
 
@@ -280,6 +282,7 @@ func (r *WirelessSSIDTrafficShapingRulesResource) Read(ctx context.Context, req 
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *WirelessSSIDTrafficShapingRulesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state WirelessSSIDTrafficShapingRules
 	var identity WirelessSSIDTrafficShapingRulesIdentity
 
@@ -318,6 +321,7 @@ func (r *WirelessSSIDTrafficShapingRulesResource) Update(ctx context.Context, re
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *WirelessSSIDTrafficShapingRulesResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessSSIDTrafficShapingRules
 
 	// Read state

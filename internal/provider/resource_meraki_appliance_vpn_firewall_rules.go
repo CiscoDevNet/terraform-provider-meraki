@@ -158,6 +158,7 @@ func (r *ApplianceVPNFirewallRulesResource) Configure(_ context.Context, req res
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceVPNFirewallRulesResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceVPNFirewallRules
 	var identity ApplianceVPNFirewallRulesIdentity
 
@@ -205,6 +206,7 @@ func (r *ApplianceVPNFirewallRulesResource) Create(ctx context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceVPNFirewallRulesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceVPNFirewallRules
 	var identity ApplianceVPNFirewallRulesIdentity
 
@@ -264,6 +266,7 @@ func (r *ApplianceVPNFirewallRulesResource) Read(ctx context.Context, req resour
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceVPNFirewallRulesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceVPNFirewallRules
 	var identity ApplianceVPNFirewallRulesIdentity
 
@@ -302,6 +305,7 @@ func (r *ApplianceVPNFirewallRulesResource) Update(ctx context.Context, req reso
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceVPNFirewallRulesResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceVPNFirewallRules
 
 	// Read state

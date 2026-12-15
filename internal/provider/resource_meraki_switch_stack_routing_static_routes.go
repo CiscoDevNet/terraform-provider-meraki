@@ -169,6 +169,7 @@ func (r *SwitchStackRoutingStaticRoutesResource) Configure(_ context.Context, re
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SwitchStackRoutingStaticRoutesResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ResourceSwitchStackRoutingStaticRoutes
 	var identity ResourceSwitchStackRoutingStaticRoutesIdentity
 
@@ -219,6 +220,7 @@ func (r *SwitchStackRoutingStaticRoutesResource) Create(ctx context.Context, req
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *SwitchStackRoutingStaticRoutesResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceSwitchStackRoutingStaticRoutes
 	var identity ResourceSwitchStackRoutingStaticRoutesIdentity
 
@@ -282,6 +284,7 @@ func (r *SwitchStackRoutingStaticRoutesResource) Read(ctx context.Context, req r
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SwitchStackRoutingStaticRoutesResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ResourceSwitchStackRoutingStaticRoutes
 
 	// Read plan
@@ -389,6 +392,7 @@ func (r *SwitchStackRoutingStaticRoutesResource) Update(ctx context.Context, req
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SwitchStackRoutingStaticRoutesResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceSwitchStackRoutingStaticRoutes
 
 	// Read state

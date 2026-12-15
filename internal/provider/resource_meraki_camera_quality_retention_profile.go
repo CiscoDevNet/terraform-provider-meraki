@@ -484,6 +484,7 @@ func (r *CameraQualityRetentionProfileResource) Configure(_ context.Context, req
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *CameraQualityRetentionProfileResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan CameraQualityRetentionProfile
 	var identity CameraQualityRetentionProfileIdentity
 
@@ -521,6 +522,7 @@ func (r *CameraQualityRetentionProfileResource) Create(ctx context.Context, req 
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *CameraQualityRetentionProfileResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state CameraQualityRetentionProfile
 	var identity CameraQualityRetentionProfileIdentity
 
@@ -580,6 +582,7 @@ func (r *CameraQualityRetentionProfileResource) Read(ctx context.Context, req re
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *CameraQualityRetentionProfileResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state CameraQualityRetentionProfile
 	var identity CameraQualityRetentionProfileIdentity
 
@@ -618,6 +621,7 @@ func (r *CameraQualityRetentionProfileResource) Update(ctx context.Context, req 
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *CameraQualityRetentionProfileResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state CameraQualityRetentionProfile
 
 	// Read state

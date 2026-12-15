@@ -220,6 +220,7 @@ func (d *SwitchOrganizationPortsProfileDataSource) Configure(_ context.Context, 
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (d *SwitchOrganizationPortsProfileDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceSwitchOrganizationPortsProfile
 
 	// Read config

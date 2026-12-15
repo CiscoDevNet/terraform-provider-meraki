@@ -145,6 +145,7 @@ func (d *WirelessEthernetPortProfileDataSource) Configure(_ context.Context, req
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (d *WirelessEthernetPortProfileDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
+	applyProviderMeta(d.client, ctx, req.ProviderMeta)
 	var config DataSourceWirelessEthernetPortProfile
 
 	// Read config

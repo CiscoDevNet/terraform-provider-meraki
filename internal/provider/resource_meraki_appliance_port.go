@@ -141,6 +141,7 @@ func (r *AppliancePortResource) Configure(_ context.Context, req resource.Config
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *AppliancePortResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan AppliancePort
 	var identity AppliancePortIdentity
 
@@ -188,6 +189,7 @@ func (r *AppliancePortResource) Create(ctx context.Context, req resource.CreateR
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *AppliancePortResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state AppliancePort
 	var identity AppliancePortIdentity
 
@@ -247,6 +249,7 @@ func (r *AppliancePortResource) Read(ctx context.Context, req resource.ReadReque
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *AppliancePortResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state AppliancePort
 	var identity AppliancePortIdentity
 
@@ -285,6 +288,7 @@ func (r *AppliancePortResource) Update(ctx context.Context, req resource.UpdateR
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *AppliancePortResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state AppliancePort
 
 	// Read state

@@ -155,6 +155,7 @@ func (r *AppliancePrefixDelegatedStaticsResource) Configure(_ context.Context, r
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *AppliancePrefixDelegatedStaticsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ResourceAppliancePrefixDelegatedStatics
 	var identity ResourceAppliancePrefixDelegatedStaticsIdentity
 
@@ -205,6 +206,7 @@ func (r *AppliancePrefixDelegatedStaticsResource) Create(ctx context.Context, re
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *AppliancePrefixDelegatedStaticsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceAppliancePrefixDelegatedStatics
 	var identity ResourceAppliancePrefixDelegatedStaticsIdentity
 
@@ -268,6 +270,7 @@ func (r *AppliancePrefixDelegatedStaticsResource) Read(ctx context.Context, req 
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *AppliancePrefixDelegatedStaticsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ResourceAppliancePrefixDelegatedStatics
 
 	// Read plan
@@ -369,6 +372,7 @@ func (r *AppliancePrefixDelegatedStaticsResource) Update(ctx context.Context, re
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *AppliancePrefixDelegatedStaticsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ResourceAppliancePrefixDelegatedStatics
 
 	// Read state

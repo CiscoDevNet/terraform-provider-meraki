@@ -271,6 +271,7 @@ func (r *WirelessSSIDSplashSettingsResource) Configure(_ context.Context, req re
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *WirelessSSIDSplashSettingsResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan WirelessSSIDSplashSettings
 	var identity WirelessSSIDSplashSettingsIdentity
 
@@ -318,6 +319,7 @@ func (r *WirelessSSIDSplashSettingsResource) Create(ctx context.Context, req res
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *WirelessSSIDSplashSettingsResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessSSIDSplashSettings
 	var identity WirelessSSIDSplashSettingsIdentity
 
@@ -377,6 +379,7 @@ func (r *WirelessSSIDSplashSettingsResource) Read(ctx context.Context, req resou
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *WirelessSSIDSplashSettingsResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state WirelessSSIDSplashSettings
 	var identity WirelessSSIDSplashSettingsIdentity
 
@@ -415,6 +418,7 @@ func (r *WirelessSSIDSplashSettingsResource) Update(ctx context.Context, req res
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *WirelessSSIDSplashSettingsResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state WirelessSSIDSplashSettings
 
 	// Read state

@@ -116,6 +116,7 @@ func (r *ApplianceVMXAuthenticationTokenResource) Configure(_ context.Context, r
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *ApplianceVMXAuthenticationTokenResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan ApplianceVMXAuthenticationToken
 	var identity ApplianceVMXAuthenticationTokenIdentity
 
@@ -153,6 +154,7 @@ func (r *ApplianceVMXAuthenticationTokenResource) Create(ctx context.Context, re
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *ApplianceVMXAuthenticationTokenResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceVMXAuthenticationToken
 	var identity ApplianceVMXAuthenticationTokenIdentity
 
@@ -189,6 +191,7 @@ func (r *ApplianceVMXAuthenticationTokenResource) Read(ctx context.Context, req 
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *ApplianceVMXAuthenticationTokenResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state ApplianceVMXAuthenticationToken
 	var identity ApplianceVMXAuthenticationTokenIdentity
 
@@ -220,6 +223,7 @@ func (r *ApplianceVMXAuthenticationTokenResource) Update(ctx context.Context, re
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *ApplianceVMXAuthenticationTokenResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state ApplianceVMXAuthenticationToken
 
 	// Read state

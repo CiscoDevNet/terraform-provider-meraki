@@ -170,6 +170,7 @@ func (r *NetworkSNMPResource) Configure(_ context.Context, req resource.Configur
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *NetworkSNMPResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan NetworkSNMP
 	var identity NetworkSNMPIdentity
 
@@ -225,6 +226,7 @@ func (r *NetworkSNMPResource) Create(ctx context.Context, req resource.CreateReq
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *NetworkSNMPResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state NetworkSNMP
 	var identity NetworkSNMPIdentity
 
@@ -284,6 +286,7 @@ func (r *NetworkSNMPResource) Read(ctx context.Context, req resource.ReadRequest
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *NetworkSNMPResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state NetworkSNMP
 	var identity NetworkSNMPIdentity
 
@@ -330,6 +333,7 @@ func (r *NetworkSNMPResource) Update(ctx context.Context, req resource.UpdateReq
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *NetworkSNMPResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state NetworkSNMP
 
 	// Read state

@@ -123,6 +123,7 @@ func (r *SwitchDHCPServerPolicyARPInspectionTrustedServerResource) Configure(_ c
 // Section below is generated&owned by "gen/generator.go". //template:begin create
 
 func (r *SwitchDHCPServerPolicyARPInspectionTrustedServerResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan SwitchDHCPServerPolicyARPInspectionTrustedServer
 	var identity SwitchDHCPServerPolicyARPInspectionTrustedServerIdentity
 
@@ -160,6 +161,7 @@ func (r *SwitchDHCPServerPolicyARPInspectionTrustedServerResource) Create(ctx co
 // Section below is generated&owned by "gen/generator.go". //template:begin read
 
 func (r *SwitchDHCPServerPolicyARPInspectionTrustedServerResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchDHCPServerPolicyARPInspectionTrustedServer
 	var identity SwitchDHCPServerPolicyARPInspectionTrustedServerIdentity
 
@@ -231,6 +233,7 @@ func (r *SwitchDHCPServerPolicyARPInspectionTrustedServerResource) Read(ctx cont
 // Section below is generated&owned by "gen/generator.go". //template:begin update
 
 func (r *SwitchDHCPServerPolicyARPInspectionTrustedServerResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var plan, state SwitchDHCPServerPolicyARPInspectionTrustedServer
 	var identity SwitchDHCPServerPolicyARPInspectionTrustedServerIdentity
 
@@ -269,6 +272,7 @@ func (r *SwitchDHCPServerPolicyARPInspectionTrustedServerResource) Update(ctx co
 // Section below is generated&owned by "gen/generator.go". //template:begin delete
 
 func (r *SwitchDHCPServerPolicyARPInspectionTrustedServerResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
+	applyProviderMeta(r.client, ctx, req.ProviderMeta)
 	var state SwitchDHCPServerPolicyARPInspectionTrustedServer
 
 	// Read state
