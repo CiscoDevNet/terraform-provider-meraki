@@ -62,6 +62,7 @@ attributes:
     description: MQTT Enabled
     example: "true"
     minimum_test_value: "true"
+    destroy_value: "false"
   - model_name: topic
     type: String
     data_path: [mqtt]

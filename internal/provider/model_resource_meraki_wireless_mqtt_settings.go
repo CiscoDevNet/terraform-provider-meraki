@@ -391,6 +391,7 @@ func (data *WirelessMQTTSettings) fromIdentity(ctx context.Context, identity *Wi
 
 func (data WirelessMQTTSettings) toDestroyBody(ctx context.Context) string {
 	body := ""
+	body, _ = sjson.Set(body, "mqtt.enabled", false)
 	return body
 }
 
