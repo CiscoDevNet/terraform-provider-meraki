@@ -10,6 +10,7 @@ description: |-
 ## Unreleased
 
 - Retry creating device-scoped resources (for example `meraki_device` and `meraki_switch_port`) while a device that was just claimed into a network is not ready yet (404, 308, or 400 "Device does not belong to a network"), up to the new `device_not_ready_retry_timeout` provider attribute (default 15 minutes), [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/341)
+- Fix destroying `meraki_network_mqtt_broker` resource when `meraki_wireless_mqtt_settings` refers to it: make `meraki_wireless_mqtt_settings` disable MQTT on destroy, [link](https://github.com/CiscoDevNet/terraform-provider-meraki/pull/345)
 
 ## 1.17.0
 
