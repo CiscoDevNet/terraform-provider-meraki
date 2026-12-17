@@ -387,11 +387,10 @@ func (data *WirelessMQTTSettings) fromIdentity(ctx context.Context, identity *Wi
 
 // End of section. //template:end fromIdentity
 
-// Section below is generated&owned by "gen/generator.go". //template:begin toDestroyBody
-
 func (data WirelessMQTTSettings) toDestroyBody(ctx context.Context) string {
 	body := ""
+
+	body, _ = sjson.Set(body, "network.id", data.NetworkId.ValueString())
+	body, _ = sjson.Set(body, "mqtt.enabled", false)
 	return body
 }
-
-// End of section. //template:end toDestroyBody

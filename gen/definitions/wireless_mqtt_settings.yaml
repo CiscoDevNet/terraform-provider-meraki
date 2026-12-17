@@ -1,4 +1,4 @@
-# Customize Read(), Create(), getPath() and toBody() to support org level endpoints
+# Customize Read(), Create(), getPath(), toBody() and toDestroyBody() to support org level endpoints
 # Customize toBodyPreservingNulls() because toBody() is hand-written
 name: Wireless MQTT Settings
 spec_endpoint: /organizations/{organizationId}/wireless/mqtt/settings
@@ -62,6 +62,7 @@ attributes:
     description: MQTT Enabled
     example: "true"
     minimum_test_value: "true"
+    destroy_value: "false"
   - model_name: topic
     type: String
     data_path: [mqtt]
