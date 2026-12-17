@@ -73,17 +73,17 @@ resource "meraki_wireless_ssid_splash_settings" "example" {
 - `splash_image_image_contents` (String) The file contents (a base 64 encoded string) of your new image.
 - `splash_image_image_format` (String) The format of the encoded contents. Supported formats are `png`, `gif`, and jpg`.
   - Choices: `gif`, `jpg`, `png`
-- `splash_image_md5` (String) The MD5 value of the image file. Setting this to null will remove the image from the splash page.
+- `splash_image_md5` (String) The MD5 value of the image file. In resource configuration, set this to an empty string to remove the image from the splash page. A `null` value omits this field from the update request.
 - `splash_logo_extension` (String) The extension of the logo file.
 - `splash_logo_image_contents` (String) The file contents (a base 64 encoded string) of your new logo.
 - `splash_logo_image_format` (String) The format of the encoded contents. Supported formats are `png`, `gif`, and jpg`.
   - Choices: `gif`, `jpg`, `png`
-- `splash_logo_md5` (String) The MD5 value of the logo file. Setting this to null will remove the logo from the splash page.
+- `splash_logo_md5` (String) The MD5 value of the logo file. In resource configuration, set this to an empty string to remove the logo from the splash page. A `null` value omits this field from the update request.
 - `splash_prepaid_front_extension` (String) The extension of the prepaid front image file.
 - `splash_prepaid_front_image_contents` (String) The file contents (a base 64 encoded string) of your new prepaid front.
 - `splash_prepaid_front_image_format` (String) The format of the encoded contents. Supported formats are `png`, `gif`, and jpg`.
   - Choices: `gif`, `jpg`, `png`
-- `splash_prepaid_front_md5` (String) The MD5 value of the prepaid front image file. Setting this to null will remove the prepaid front from the splash page.
+- `splash_prepaid_front_md5` (String) The MD5 value of the prepaid front image file. In resource configuration, set this to an empty string to remove the prepaid front from the splash page. A `null` value omits this field from the update request.
 - `splash_timeout` (Number) Splash timeout in minutes. This will determine how often users will see the splash page.
 - `splash_url` (String) [optional] The custom splash URL of the click-through splash page. Note that the URL can be configured without necessarily being used. In order to enable the custom URL, see `useSplashUrl`
 - `theme_id` (String) The id of the selected splash theme.

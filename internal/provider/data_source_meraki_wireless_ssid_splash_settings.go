@@ -160,7 +160,7 @@ func (d *WirelessSSIDSplashSettingsDataSource) Schema(ctx context.Context, req d
 				Computed:            true,
 			},
 			"splash_image_md5": schema.StringAttribute{
-				MarkdownDescription: "The MD5 value of the image file. Setting this to null will remove the image from the splash page.",
+				MarkdownDescription: "The MD5 value of the image file. In resource configuration, set this to an empty string to remove the image from the splash page. A `null` value omits this field from the update request.",
 				Computed:            true,
 			},
 			"splash_image_image_contents": schema.StringAttribute{
@@ -176,7 +176,7 @@ func (d *WirelessSSIDSplashSettingsDataSource) Schema(ctx context.Context, req d
 				Computed:            true,
 			},
 			"splash_logo_md5": schema.StringAttribute{
-				MarkdownDescription: "The MD5 value of the logo file. Setting this to null will remove the logo from the splash page.",
+				MarkdownDescription: "The MD5 value of the logo file. In resource configuration, set this to an empty string to remove the logo from the splash page. A `null` value omits this field from the update request.",
 				Computed:            true,
 			},
 			"splash_logo_image_contents": schema.StringAttribute{
@@ -192,7 +192,7 @@ func (d *WirelessSSIDSplashSettingsDataSource) Schema(ctx context.Context, req d
 				Computed:            true,
 			},
 			"splash_prepaid_front_md5": schema.StringAttribute{
-				MarkdownDescription: "The MD5 value of the prepaid front image file. Setting this to null will remove the prepaid front from the splash page.",
+				MarkdownDescription: "The MD5 value of the prepaid front image file. In resource configuration, set this to an empty string to remove the prepaid front from the splash page. A `null` value omits this field from the update request.",
 				Computed:            true,
 			},
 			"splash_prepaid_front_image_contents": schema.StringAttribute{
