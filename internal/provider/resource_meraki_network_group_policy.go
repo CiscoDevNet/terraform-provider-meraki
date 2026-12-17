@@ -515,8 +515,6 @@ func (r *NetworkGroupPolicyResource) Read(ctx context.Context, req resource.Read
 
 // End of section. //template:end read
 
-// Section below is generated&owned by "gen/generator.go". //template:begin update
-
 func (r *NetworkGroupPolicyResource) Update(ctx context.Context, req resource.UpdateRequest, resp *resource.UpdateResponse) {
 	var plan, state NetworkGroupPolicy
 	var identity NetworkGroupPolicyIdentity
@@ -531,6 +529,15 @@ func (r *NetworkGroupPolicyResource) Update(ctx context.Context, req resource.Up
 	diags = req.State.Get(ctx, &state)
 	if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
 		return
+	}
+
+	// Preserve force_delete from the planned identity. It is an import
+	// attribute and is not populated by toIdentity.
+	if req.Identity != nil && !req.Identity.Raw.IsNull() {
+		diags = req.Identity.Get(ctx, &identity)
+		if resp.Diagnostics.Append(diags...); resp.Diagnostics.HasError() {
+			return
+		}
 	}
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Update", plan.Id.ValueString()))
@@ -550,8 +557,6 @@ func (r *NetworkGroupPolicyResource) Update(ctx context.Context, req resource.Up
 	diags = resp.Identity.Set(ctx, &identity)
 	resp.Diagnostics.Append(diags...)
 }
-
-// End of section. //template:end update
 
 func (r *NetworkGroupPolicyResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
 	var state NetworkGroupPolicy

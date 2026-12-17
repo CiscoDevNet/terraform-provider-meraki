@@ -1129,9 +1129,7 @@ func (data *NetworkGroupPolicyIdentity) toIdentity(ctx context.Context, plan *Ne
 
 func (data *NetworkGroupPolicy) fromIdentity(ctx context.Context, identity *NetworkGroupPolicyIdentity) {
 	data.NetworkId = identity.NetworkId
-	if !identity.ForceDelete.IsNull() && !identity.ForceDelete.IsUnknown() {
-		data.ForceDelete = identity.ForceDelete
-	}
+	// ImportState seeds ForceDelete; refresh must preserve the managed value.
 	data.Id = identity.Id
 }
 
