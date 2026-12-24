@@ -36,7 +36,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/netascode/go-meraki"
-	"github.com/tidwall/gjson"
 	"github.com/tidwall/sjson"
 )
 
@@ -236,17 +235,17 @@ func (r *WirelessDevicesProvisioningDeploymentResource) Read(ctx context.Context
 		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to retrieve object (GET), got error: %s, %s", err, res.String()))
 		return
 	}
-	if res.Get("items").Exists() {
-		res = meraki.Res{Result: res.Get("items")}
+	res.Result, err = helpers.FindByID(res.Result, "deploymentId", state.Id.ValueString())
+	if err != nil {
+		resp.Diagnostics.AddError("Client Error", err.Error())
+		return
 	}
-	if len(res.Array()) > 0 {
-		res.ForEach(func(k, v gjson.Result) bool {
-			if state.Id.ValueString() == v.Get("deploymentId").String() {
-				res = meraki.Res{Result: v}
-				return false
-			}
-			return true
-		})
+	if !res.Exists() {
+		identity.toIdentity(ctx, &state)
+		diags = resp.Identity.Set(ctx, &identity)
+		resp.Diagnostics.Append(diags...)
+		resp.State.RemoveResource(ctx)
+		return
 	}
 
 	imp, diags := helpers.IsFlagImporting(ctx, req)

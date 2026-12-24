@@ -685,17 +685,17 @@ func (r *{{camelCase .Name}}Resource) Read(ctx context.Context, req resource.Rea
 		return
 	}
 	{{- if .GetFromAll}}
-	if res.Get("items").Exists() {
-		res = meraki.Res{Result: res.Get("items")}
+	res.Result, err = helpers.FindByID(res.Result, "{{.IdName}}", state.Id.ValueString())
+	if err != nil {
+		resp.Diagnostics.AddError("Client Error", err.Error())
+		return
 	}
-	if len(res.Array()) > 0 {
-		res.ForEach(func(k, v gjson.Result) bool {
-			if state.Id.ValueString() == v.Get("{{.IdName}}").String() {
-				res = meraki.Res{Result: v}
-				return false
-			}
-			return true
-		})
+	if !res.Exists() {
+		identity.toIdentity(ctx, &state)
+		diags = resp.Identity.Set(ctx, &identity)
+		resp.Diagnostics.Append(diags...)
+		resp.State.RemoveResource(ctx)
+		return
 	}
 	{{- end}}
 

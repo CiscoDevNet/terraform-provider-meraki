@@ -27,7 +27,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/netascode/go-meraki"
-	"github.com/tidwall/gjson"
 )
 
 // End of section. //template:end imports
@@ -116,17 +115,14 @@ func (d *ApplianceDNSLocalRecordDataSource) Read(ctx context.Context, req dataso
 			return
 		}
 	}
-	if res.Get("items").Exists() {
-		res = meraki.Res{Result: res.Get("items")}
+	res.Result, err = helpers.FindByID(res.Result, "recordId", config.Id.ValueString())
+	if err != nil {
+		resp.Diagnostics.AddError("Client Error", err.Error())
+		return
 	}
-	if len(res.Array()) > 0 {
-		res.ForEach(func(k, v gjson.Result) bool {
-			if config.Id.ValueString() == v.Get("recordId").String() {
-				res = meraki.Res{Result: v}
-				return false
-			}
-			return true
-		})
+	if !res.Exists() {
+		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to find object with ID: %s", config.Id.ValueString()))
+		return
 	}
 
 	config.fromBody(ctx, res)
