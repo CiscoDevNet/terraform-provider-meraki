@@ -17,20 +17,19 @@
 
 package provider
 
-// Section below is generated&owned by "gen/generator.go". //template:begin imports
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/url"
 
 	"github.com/CiscoDevNet/terraform-provider-meraki/internal/provider/helpers"
 	"github.com/hashicorp/terraform-plugin-framework/attr"
+	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/netascode/go-meraki"
 	"github.com/tidwall/sjson"
 )
-
-// End of section. //template:end imports
 
 // Section below is generated&owned by "gen/generator.go". //template:begin types
 
@@ -171,145 +170,113 @@ func (data NetworkVLANProfileAssignment) getByDevicePath() string {
 	return fmt.Sprintf("/networks/%v/vlanProfiles/assignments/byDevice", url.QueryEscape(data.NetworkId.ValueString()))
 }
 
-func (data *NetworkVLANProfileAssignment) fromByDeviceBody(ctx context.Context, res meraki.Res) {
-	iname := data.VlanProfileIname.ValueString()
-	if iname == "" {
-		iname = data.Id.ValueString()
+// Keep membership private because the configured serials must exclude stacked switches.
+const vlanMembersKey = "vlan_stack_members"
+
+type vlanMembers map[string][]string
+
+func vlanIDs(set types.Set) map[string]bool {
+	ids := map[string]bool{}
+	for _, v := range set.Elements() {
+		ids[v.(types.String).ValueString()] = true
 	}
-	var serialValues []attr.Value
-	var stackIdValues []attr.Value
-	stackIdSet := map[string]bool{}
-	for _, item := range res.Array() {
-		profileIname := item.Get("vlanProfile.iname").String()
-		if profileIname != iname {
-			continue
-		}
-		if stackId := item.Get("stack.id").String(); stackId != "" {
-			if !stackIdSet[stackId] {
-				stackIdSet[stackId] = true
-				stackIdValues = append(stackIdValues, types.StringValue(stackId))
-			}
-			// When a stack is assigned to the profile,
-			// the byDevice response includes an assignment for every device in the stack,
-			// with the stack ID specified for each assignment.
-			// An assignment to an individual device (non-stack switch) is returned with null stack ID.
-			//
-			// Ignore the device serial if non-null stack ID is returned,
-			// so that we don't try to unassign the stack's devices on Update/Delete.
-			continue
-		}
-		if serial := item.Get("serial").String(); serial != "" {
-			serialValues = append(serialValues, types.StringValue(serial))
-		}
-	}
-	if len(serialValues) > 0 {
-		data.Serials = types.SetValueMust(types.StringType, serialValues)
-	} else if !data.Serials.IsNull() {
-		data.Serials = types.SetValueMust(types.StringType, []attr.Value{})
-	}
-	if !data.StackIds.IsNull() || len(stackIdValues) > 0 {
-		data.StackIds = types.SetValueMust(types.StringType, stackIdValues)
-	}
+	return ids
 }
 
-// stackedSerialsFromByDevice returns the set of device serials currently part of a switch stack,
-// according to the byDevice response. Such serials cannot be reassigned individually
-// (the Meraki API rejects them with "Stacked switches cannot be added separately to a profile").
-func stackedSerialsFromByDevice(res meraki.Res) map[string]bool {
+func (data NetworkVLANProfileAssignment) saveMembers(ctx context.Context, res meraki.Res, private helpers.SetKeyer, diags *diag.Diagnostics) {
+	if diags.HasError() {
+		return
+	}
+	members := vlanMembers{}
+	stacks := vlanIDs(data.StackIds)
+	for _, item := range res.Array() {
+		id, serial := item.Get("stack.id").String(), item.Get("serial").String()
+		if stacks[id] && serial != "" {
+			members[id] = append(members[id], serial)
+		}
+	}
+	raw, _ := json.Marshal(members)
+	diags.Append(private.SetKey(ctx, vlanMembersKey, raw)...)
+}
+
+// Only imports own every assignment on the profile. After a stack disappears,
+// its last observed members are candidates only while individually assigned.
+func (data *NetworkVLANProfileAssignment) refreshAssignments(res meraki.Res, raw []byte, importing bool) error {
+	if !res.IsArray() {
+		return fmt.Errorf("expected a byDevice assignment array")
+	}
+	members := vlanMembers{}
+	if len(raw) > 0 {
+		if err := json.Unmarshal(raw, &members); err != nil {
+			return err
+		}
+	}
+	serials, stacks := vlanIDs(data.Serials), vlanIDs(data.StackIds)
+	liveStacks := map[string]bool{}
+	// A stack row takes precedence over any stale standalone row.
 	stacked := map[string]bool{}
 	for _, item := range res.Array() {
-		if item.Get("stack.id").String() == "" {
+		if id := item.Get("stack.id").String(); id != "" {
+			liveStacks[id] = true
+			stacked[item.Get("serial").String()] = true
+		}
+	}
+	for id := range stacks {
+		if liveStacks[id] {
 			continue
 		}
-		if serial := item.Get("serial").String(); serial != "" {
-			stacked[serial] = true
+		if len(members[id]) == 0 {
+			return fmt.Errorf("stack %s disappeared without recorded membership; verify its former assignments manually", id)
+		}
+		for _, serial := range members[id] {
+			serials[serial] = true
 		}
 	}
-	return stacked
-}
-
-func (data NetworkVLANProfileAssignment) toRemovedBody(ctx context.Context, state NetworkVLANProfileAssignment, byDeviceRes meraki.Res) string {
-	var stateSerials, planSerials []string
-	state.Serials.ElementsAs(ctx, &stateSerials, false)
-	data.Serials.ElementsAs(ctx, &planSerials, false)
-
-	stackedSerials := stackedSerialsFromByDevice(byDeviceRes)
-
-	planSet := map[string]bool{}
-	for _, s := range planSerials {
-		planSet[s] = true
-	}
-	var removedSerials []string
-	for _, s := range stateSerials {
-		if planSet[s] {
+	var devices, groups []attr.Value
+	for _, item := range res.Array() {
+		if item.Get("vlanProfile.iname").String() != data.VlanProfileIname.ValueString() {
 			continue
 		}
-		// Skip serials that are now part of a switch stack — the stack's assignment
-		// controls them, and the Meraki API rejects individual reassignment.
-		if stackedSerials[s] {
-			continue
-		}
-		removedSerials = append(removedSerials, s)
-	}
-
-	var stateStacks, planStacks []string
-	if !state.StackIds.IsNull() {
-		state.StackIds.ElementsAs(ctx, &stateStacks, false)
-	}
-	if !data.StackIds.IsNull() {
-		data.StackIds.ElementsAs(ctx, &planStacks, false)
-	}
-
-	planStackSet := map[string]bool{}
-	for _, s := range planStacks {
-		planStackSet[s] = true
-	}
-	var removedStacks []string
-	for _, s := range stateStacks {
-		if !planStackSet[s] {
-			removedStacks = append(removedStacks, s)
-		}
-	}
-
-	if len(removedSerials) == 0 && len(removedStacks) == 0 {
-		return ""
-	}
-
-	body := ""
-	body, _ = sjson.Set(body, "vlanProfile.iname", "Default")
-	body, _ = sjson.Set(body, "serials", removedSerials)
-	body, _ = sjson.Set(body, "stackIds", removedStacks)
-	return body
-}
-
-func (data NetworkVLANProfileAssignment) toDefaultBody(ctx context.Context, byDeviceRes meraki.Res) string {
-	stackedSerials := stackedSerialsFromByDevice(byDeviceRes)
-
-	serials := []string{}
-	if !data.Serials.IsNull() {
-		var values []string
-		data.Serials.ElementsAs(ctx, &values, false)
-		for _, s := range values {
-			// Skip serials that are now part of a switch stack — the stack's assignment
-			// controls them, and the Meraki API rejects individual reassignment.
-			if stackedSerials[s] {
-				continue
+		if id := item.Get("stack.id").String(); id != "" {
+			if liveStacks[id] && (importing || stacks[id]) {
+				groups = append(groups, types.StringValue(id))
+				delete(liveStacks, id)
 			}
-			serials = append(serials, s)
+			continue
+		}
+		if serial := item.Get("serial").String(); serial != "" && !stacked[serial] && (importing || serials[serial]) {
+			devices = append(devices, types.StringValue(serial))
 		}
 	}
-	stackIds := []string{}
-	if !data.StackIds.IsNull() {
-		data.StackIds.ElementsAs(ctx, &stackIds, false)
+	if len(devices) > 0 || !data.Serials.IsNull() {
+		data.Serials = types.SetValueMust(types.StringType, devices)
 	}
+	if len(groups) > 0 || !data.StackIds.IsNull() {
+		data.StackIds = types.SetValueMust(types.StringType, groups)
+	}
+	return nil
+}
 
-	if len(serials) == 0 && len(stackIds) == 0 {
+// The caller has already refreshed state against byDevice.
+func (data NetworkVLANProfileAssignment) toRemovedBody(state NetworkVLANProfileAssignment) string {
+	removed := func(previous, planned types.Set) []string {
+		keep := vlanIDs(planned)
+		values := []string{}
+		for _, v := range previous.Elements() {
+			id := v.(types.String).ValueString()
+			if !keep[id] {
+				values = append(values, id)
+			}
+		}
+		return values
+	}
+	serials := removed(state.Serials, data.Serials)
+	stacks := removed(state.StackIds, data.StackIds)
+	if len(serials)+len(stacks) == 0 {
 		return ""
 	}
-
-	body := ""
-	body, _ = sjson.Set(body, "vlanProfile.iname", "Default")
+	body, _ := sjson.Set("", "vlanProfile.iname", "Default")
 	body, _ = sjson.Set(body, "serials", serials)
-	body, _ = sjson.Set(body, "stackIds", stackIds)
+	body, _ = sjson.Set(body, "stackIds", stacks)
 	return body
 }
