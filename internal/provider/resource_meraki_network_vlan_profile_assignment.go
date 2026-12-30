@@ -123,8 +123,6 @@ func (r *NetworkVLANProfileAssignmentResource) Configure(_ context.Context, req 
 
 // End of section. //template:end model
 
-// Section below is generated&owned by "gen/generator.go". //template:begin create
-
 func (r *NetworkVLANProfileAssignmentResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	var plan NetworkVLANProfileAssignment
 	var identity NetworkVLANProfileAssignmentIdentity
@@ -136,6 +134,20 @@ func (r *NetworkVLANProfileAssignmentResource) Create(ctx context.Context, req r
 	}
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Create", plan.Id.ValueString()))
+
+	// Capture any visible members before mutation. Newly created stacks may
+	// first appear in byDevice on the next Read.
+	if len(plan.StackIds.Elements()) > 0 {
+		live, err := r.client.Get(plan.getByDevicePath())
+		if err != nil {
+			resp.Diagnostics.AddError("Failed to read stack membership", err.Error())
+			return
+		}
+		plan.saveMembers(ctx, live, resp.Private, &resp.Diagnostics)
+		if resp.Diagnostics.HasError() {
+			return
+		}
+	}
 
 	// Create object
 	body := plan.toBody(ctx, NetworkVLANProfileAssignment{})
@@ -157,8 +169,6 @@ func (r *NetworkVLANProfileAssignmentResource) Create(ctx context.Context, req r
 
 	helpers.SetFlagImporting(ctx, false, resp.Private, &resp.Diagnostics)
 }
-
-// End of section. //template:end create
 
 func (r *NetworkVLANProfileAssignmentResource) Read(ctx context.Context, req resource.ReadRequest, resp *resource.ReadResponse) {
 	var state NetworkVLANProfileAssignment
@@ -193,7 +203,18 @@ func (r *NetworkVLANProfileAssignmentResource) Read(ctx context.Context, req res
 		return
 	}
 
-	state.fromByDeviceBody(ctx, res)
+	importing, flags := helpers.IsFlagImporting(ctx, req)
+	resp.Diagnostics.Append(flags...)
+	raw, d := req.Private.GetKey(ctx, vlanMembersKey)
+	resp.Diagnostics.Append(d...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	if err := state.refreshAssignments(res, raw, importing); err != nil {
+		resp.Diagnostics.AddError("Failed to refresh VLAN assignments", err.Error())
+		return
+	}
+	state.saveMembers(ctx, res, resp.Private, &resp.Diagnostics)
 	identity.toIdentity(ctx, &state)
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Read finished successfully", state.Id.ValueString()))
@@ -223,6 +244,20 @@ func (r *NetworkVLANProfileAssignmentResource) Update(ctx context.Context, req r
 
 	tflog.Debug(ctx, fmt.Sprintf("%s: Beginning Update", plan.Id.ValueString()))
 
+	byDeviceRes, err := r.client.Get(plan.getByDevicePath())
+	if err != nil {
+		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to retrieve byDevice assignments (GET), got error: %s, %s", err, byDeviceRes.String()))
+		return
+	}
+	raw, d := req.Private.GetKey(ctx, vlanMembersKey)
+	resp.Diagnostics.Append(d...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	if err := state.refreshAssignments(byDeviceRes, raw, false); err != nil {
+		resp.Diagnostics.AddError("Failed to refresh VLAN assignments", err.Error())
+		return
+	}
 	// Reassign the new set of devices to the profile
 	body := plan.toBody(ctx, state)
 	res, err := r.client.Post(plan.getPath(), body)
@@ -231,16 +266,7 @@ func (r *NetworkVLANProfileAssignmentResource) Update(ctx context.Context, req r
 		return
 	}
 
-	// Reassign removed serials/stacks back to default profile.
-	// Fetch byDevice to skip serials that are now part of a switch stack —
-	// e.g. a device was assigned individually before, then moved into a stack;
-	// the Meraki API rejects individual reassignment of stack members.
-	byDeviceRes, err := r.client.Get(plan.getByDevicePath())
-	if err != nil {
-		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to retrieve byDevice assignments (GET), got error: %s, %s", err, byDeviceRes.String()))
-		return
-	}
-	removedBody := plan.toRemovedBody(ctx, state, byDeviceRes)
+	removedBody := plan.toRemovedBody(state)
 	if removedBody != "" {
 		res, err = r.client.Post(plan.getPath(), removedBody)
 		if err != nil {
@@ -257,6 +283,7 @@ func (r *NetworkVLANProfileAssignmentResource) Update(ctx context.Context, req r
 	identity.toIdentity(ctx, &plan)
 	diags = resp.Identity.Set(ctx, &identity)
 	resp.Diagnostics.Append(diags...)
+	plan.saveMembers(ctx, byDeviceRes, resp.Private, &resp.Diagnostics)
 }
 
 func (r *NetworkVLANProfileAssignmentResource) Delete(ctx context.Context, req resource.DeleteRequest, resp *resource.DeleteResponse) {
@@ -278,7 +305,16 @@ func (r *NetworkVLANProfileAssignmentResource) Delete(ctx context.Context, req r
 		resp.Diagnostics.AddError("Client Error", fmt.Sprintf("Failed to retrieve byDevice assignments (GET), got error: %s, %s", err, byDeviceRes.String()))
 		return
 	}
-	body := state.toDefaultBody(ctx, byDeviceRes)
+	raw, d := req.Private.GetKey(ctx, vlanMembersKey)
+	resp.Diagnostics.Append(d...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	if err := state.refreshAssignments(byDeviceRes, raw, false); err != nil {
+		resp.Diagnostics.AddError("Failed to refresh VLAN assignments", err.Error())
+		return
+	}
+	body := (NetworkVLANProfileAssignment{}).toRemovedBody(state)
 	if body != "" {
 		res, err := r.client.Post(state.getPath(), body)
 		if err != nil {
